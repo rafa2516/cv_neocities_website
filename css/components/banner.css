@@ -1,40 +1,29 @@
-/* --------------------- */
-/* -- FONT DEFINITIONS -- */
-/* --------------------- */
-@font-face {
-    font-family: 'Pixel';
-    src: url("../assets/fonts/Pixelify_Sans/PixelifySans-VariableFont_wght.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Showboat';
-    src: url("../assets/fonts/showboat/Showboat.ttf") format("truetype");
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-}
+@import url(/css/globals/globals.css);
+@import url(/css/globals/font.css);
 
 
 /* -------------------- */
 /* -- SPECIAL STYLES -- */
 /* -------------------- */
 .banner-heading {
-    font-family: 'Pixel', sans-serif;
+    font-family: 'Albert', sans-serif;
+    font-size: clamp(3.5rem, 4.2vw, 6rem);
     font-weight: 600;
-    font-size: 4.2rem;
-    letter-spacing: 1.3rem;
+    color: var(--col-pink);
+    
+    -webkit-text-stroke: 5px black;
+    paint-order: stroke fill; 
 }
 
+/* Selects the welcome text */
 .banner-heading span {
     display: inline-block;
-    font-size: 4rem;
+    font-size: clamp(3rem, 4vw, 5rem);
+    
     animation: wave 3.5s ease-in-out infinite;
 }
 
-/* Just ask AI to do this bro, this is stupid */
+/* For animation: call each with a delay to make a pretty alright wave effect */
 .banner-heading span:nth-child(1) { animation-delay: 0s; }
 .banner-heading span:nth-child(2) { animation-delay: 0.2s; }
 .banner-heading span:nth-child(3) { animation-delay: 0.4s; }
@@ -55,12 +44,66 @@
 .banner-heading span:nth-child(18) { animation-delay: 1.9s; }
 .banner-heading span:nth-child(19) { animation-delay: 2.0s; }
 
+/* For the bird in the banner */
+.banner-birds {
+    position: absolute;
+    left: 0;
+    top: 0;
+    
+    width: 8vh;
+    margin-top: -4%;
+    margin-left: -2%;
+    
+    filter: var(--image-shadow-thin);
+    image-rendering: smooth;
+}
+
+/* The initial BIG bird class */
+.banner-birds-1 {
+    z-index: 100;
+    
+    position: absolute;
+    left: 0;
+    top: 0;
+    
+    width: 55vh;
+    margin-top: -9%;
+    margin-left: 29%;
+    
+    filter: var(--image-shadow-thin);
+    image-rendering: smooth;
+    animation: wobble 3.6s ease-in-out infinite;
+}
+
+.banner-birds-text {
+    z-index: 101;
+    
+    position: absolute;
+    left: 0;
+    top: 0;
+    
+    margin-top: 59%;
+    margin-left: 29%;
+    
+    color: var(--col-pink);
+    font-family: 'Albert';
+    font-size: 2.5rem;
+    font-weight: 600;
+    -webkit-text-stroke: 5px black;
+    paint-order: stroke fill; 
+    animation: wobble 3.6s ease-in-out infinite;
+}
 
 /* -------------------- */
 /* -- DEFAULT STYLES -- */
 /* -------------------- */
 h1 {
-    font-family: 'Pixel', sans-serif;
+    font-family: 'Albert', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 200;
+    
+    letter-spacing: 0.8rem;
+    word-spacing: normal;
 }
 
 
@@ -76,3 +119,7 @@ h1 {
     }
 }
 
+ @keyframes wobble {
+    0%, 100% { transform: translateY(0.8vh); }
+    50% { transform: translateY(-0.8vh); }
+}

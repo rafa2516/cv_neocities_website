@@ -3,36 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./css/font.css">
-    <link rel="stylesheet" href="./css/styles.css">
     <title>Oh I'm Neociting It</title>
+    
+    <!-- CSS IMPORTS -->
+    <link rel="stylesheet" href="./css/globals/font.css">
+    <link rel="stylesheet" href="./css/globals/layout.css">
+    <link rel="stylesheet" href="./css/globals/helpers.css">
+    <link rel="stylesheet" href="./css/components/banner.css">
+    <link rel="stylesheet" href="./css/components/icons.css">
+    <link rel="stylesheet" href="./css/components/content.css">
+    <link rel="stylesheet" href="./css/components/slider.css">
+    
+    <!-- JS SCRIPTS -->
     <script src="./js/globals.js" defer></script>
+    <script src="./js/audio.js" defer></script>
     <script src="./js/overflown-rectangle.js" defer></script>
     <script src="./js/content-right.js" defer></script>
+    <script src="./js/content-left.js" defer></script>
+    <script src="./js/icons.js" defer></script>
+    <script src="./js/birds.js" defer></script>
+    
+    
 </head>
-<body>
-    <div class="page-wrapper">
+<body class="no-scroll">
+    <div class="wallpaper"></div>
+    
+        <!-- ICONS -->
+        <div class="page-header--icon-container">
+            <img class="icon" src="./assets/art/icons/github_pixel.png" alt="A link to Rafa's Github account.">
+            <img class="icon" src="./assets/art/icons/youtube_pixel.png" alt="A link to Rafa's Youtube account.">
+            <img class="icon" src="./assets/art/icons/soundcloud_pixel.png" alt="A link to Rafa's Soundcloud account.">
+            <img class="icon" src="./assets/art/icons/itch_pixel.png" alt="A link to Rafa's Itch.io account.">
+            <img class="icon" src="./assets/art/icons/lastfm_pixel.png" alt="A link to Rafa's Lastfm account.">
+        </div>
+        
         <header class="page-header">
+            
+            <!-- The Text -->
+            <h1 class="banner-birds-text">Click To Enter</h1> 
+            <!-- The birds image -->
+            <img class="banner-birds" src="./assets/art/birds.png" alt="A cutout of 2 birds my brother drew.">
+            
             <h1 class="banner-heading">
+                <!-- FOR THE WAVE ANIMATION, YOU CAN CLOSE THIS! -->
                 <span>W</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span>
                 <!-- SPACE --> 
-                <span>&nbsp;</span> 
                 <span>T</span><span>o</span>
                 <!-- SPACE --> 
-                <span>&nbsp;</span>
                 <span>M</span><span>y</span>
                 <!-- SPACE --> 
-                <span>&nbsp;</span>
                 <span>S</span><span>i</span><span>t</span><span>e</span><span>!</span>
             </h1>
         </header>
+        
         <section class="content-wrapper">
             <div class="content-left">
+                <div class="navigation-grid">
+                    <div class="navigation-panel">
+                        <div class="navigation-panel-frame"></div>
+                        <h1 class="navigation-panel--text">
+                            About
+                        </h1>
+                    </div>
+                    <div class="navigation-panel">
+                        <div class="navigation-panel-frame"></div>
+                        <h1 class="navigation-panel--text">
+                            Games
+                        </h1>
+                    </div>
+                    <div class="navigation-panel">
+                        <div class="navigation-panel-frame"></div>
+                        <h1 class="navigation-panel--text">
+                            Music
+                        </h1>
+                    </div>
+                    <div class="navigation-panel">
+                        <div class="navigation-panel-frame"></div>
+                        <h1 class="navigation-panel--text">
+                            Misc
+                        </h1>
+                    </div>
+                </div>
             </div>
             <div class="content-right">
+                <div class="mixer">
+                    <div class="mixer-slider">
+                        <h1 class="mixer-slider--text">Music</h1>
+                        <div class="slider">
+                            <img id="slider-head--music" src="./assets/art/slider_head.png" alt="">
+                            <img src="./assets/art/slider_body.png" alt="">
+                        </div>
+                    </div>
+                    <div class="mixer-slider">
+                        <h1 class="mixer-slider--text">SFX</h1>
+                        <div class="slider">
+                            <img id="slider-head--sfx" src="./assets/art/slider_head.png" alt="">
+                            <img src="./assets/art/slider_body.png" alt="">
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="overflown-rectangle"></div>
         </section>
-    </div>
 </body>
 </html>

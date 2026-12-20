@@ -1,0 +1,29 @@
+/* Handles the social links icons below the banner */
+@import url(/css/globals/globals.css);
+@import url(/css/globals/font.css);
+
+
+/* -------------------- */
+/* -- DEFAULT STYLES -- */
+/* -------------------- */
+.page-header--icon-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2vh;
+    
+    margin-top: 0%;
+    margin-bottom: 1.9%;
+}
+
+    .icon {
+        cursor: pointer;
+        filter: drop-shadow(0px 0px 3px rgba(0, 0, 0, 0.556));
+        width: 4vh;
+        transition: transform 0.2s ease-in-out;
+    }
+    
+    .icon:hover {
+        transform: scale(1.17);
+    }

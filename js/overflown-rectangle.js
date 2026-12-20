@@ -16,6 +16,7 @@ function initializeRectanglePosition() {
 // -- OBSERVERS -- //
 const observer = new ResizeObserver(() => {
     // Updates the height of the rectangle as content-left grows, by scrolling down.
+    console.log("ResizeObserver triggered");
     RECTANGLE.style.height = `${CONTENT_LEFT.offsetHeight}px`
 });
 

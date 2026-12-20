@@ -1,0 +1,50 @@
+@import url(/css//globals/layout.css);
+@import url(/css/globals/font.css);
+
+
+.mixer {
+    display: flex;
+    flex-direction: row;
+    gap: 0.2vh;
+    justify-content: center;
+}
+
+.mixer-slider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .mixer-slider--text {
+        color: var(--col-pink);
+        font-size: 1.8rem;
+        font-weight: 900;
+        letter-spacing: 0;
+        
+        margin-bottom: -1%;
+        
+        -webkit-text-stroke: 2.4px black;
+        paint-order: stroke fill; 
+        
+    }
+
+    .slider {
+        position: relative;
+        width: 10vh;
+    }
+    
+    .slider > img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        
+        filter: var(--image-shadow-thin);
+    }
+        
+    /* So head stays on top */
+        .slider > img:nth-child(1) {
+            z-index: 2;
+        }
+
+        

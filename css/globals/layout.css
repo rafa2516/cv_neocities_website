@@ -1,27 +1,10 @@
-/* ------- */
-/* GLOBALS */
-/* ------- */
-:root {
-    /* colors */
-    --col-green: #8ec6a0;
-    --col-blue: #1e999f;
-    --col-pink: #e1cece;
-    --col-darker-pink: #3c558b;
-    /* margin values */
-    --margin-vertical: 2.5%;
-    --margin-horizontal: 9.6%;
-    --content-margins: 1.8%; /* USE THIS FOR CONTENT ITEM MARGINS */
-    /* corner rounding */
-    --border-radius: 19px;
-    /* shadows */
-    --box-shadow: 0px 0px 0px 5px rgba(0,0,0,0.75);
-}
+/* This stylesheet handles container layout logic */
+@import url(/css/globals/globals.css);
 
 
 body {
-    /* Handles global margins */
-    /* margin: left, right */
     z-index: 0;
+    isolation: isolate;
     
     margin-top: var(--margin-vertical);
     margin-bottom: var(--margin-vertical);
@@ -29,57 +12,54 @@ body {
     margin-right: var(--margin-horizontal);
     min-height: 100%;
     
-    background-color: var(--col-darker-pink);
+    background-color: var(--col-pink);
+    
+    image-rendering: pixelated;
 }
 
-    body::before {
-        z-index: -1;
-        
-        position: fixed;
-        content: "";
-        inset: 0;
-        
-        background-image: url("../assets/art/main_background_overlay.jpg");
-        background-color: var(--col-darker-pink);
-        background-repeat: repeat;
-        background-position: top left;
-        background-size: 20vh 20vh;
-        
-        opacity: 0.25;
-        pointer-events: none;
-    }
-
+    
 /* --------------- */
 /* MAIN CONTAINERS */
 /* --------------- */
-.page-wrapper {
+.wallpaper {
     /* Acts as a virtual body class, used to keep body clean */
-    display: flex;
-    flex-direction: column;
-    
-    width: 100%;
-    min-height: 100vh;
-    
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+    background-image: url("/assets/art/flower_wallpaper.jpg");
+    background-repeat: repeat;
+    background-position: top left;
+    background-size: 20vh 20vh;
+
+    animation: scrollLeft 20s linear infinite;
+    opacity: 0.21;
+
+    pointer-events: none;
 }
 
 .page-header {
     /* Handles the banner section */ 
+    position: relative;
+    
     display: flex;
+    flex-direction: column;
     
     text-align: center;
     justify-content: center;
     align-items: center;
     
-    min-height: 28vh;
+    min-height: 17vh;
     min-width: 0vh;
-    
-    background-image: url("../assets/art/top_banner.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% 100%;
+  
+    background-color: var(--col-green);
     border-radius: var(--border-radius); 
-    box-shadow: var(--box-shadow);
-}
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
+    }
+
+/* NOTE: ICONS SHOULD BE HERE VISUALLY, THEY ARE HANDLED IN ICONS.CSS */
 
 .content-wrapper {
     /* Sits UNDER page-header, handles the 2 column content layout */
@@ -95,12 +75,21 @@ body {
     /* CHILD of content-wrapper, handles the left section, contains the bulk of the content */
     flex: 7;
     
-    min-height: 1000vh;
+    min-height: 60vh;
     height: fit-content;
     
     background-color: var(--col-blue);
     border-radius: var(--border-radius); 
-    box-shadow: var(--box-shadow);
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
+    
+    padding: 0.5%;
+    
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
 .content-right {
@@ -110,14 +99,18 @@ body {
     position: sticky;
     top: 20vh;
     
-    flex: 1;
+    flex: 1.75;
     align-self: flex-start;
     
-    height: 40vh;
+    height: 50vh;
+    
+    padding: 0.5%;
     
     background-color: var(--col-blue);
     border-radius: var(--border-radius); 
-    box-shadow: var(--box-shadow);
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
 }
 
 .overflown-rectangle {    
@@ -142,10 +135,23 @@ body {
         content: "";
         inset: 0;
 
-        background-image: url("../assets/art/containers_overlay.jpg");
+        background-color: antiquewhite;
         background-repeat: repeat;
         background-size: cover;
         border-radius: inherit;
 
         opacity: 0.6;
     }
+    
+    
+/* ----------------*/
+/* ANIMATIONS */
+/* -------------- */
+@keyframes scrollLeft {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -20vh 40vh;
+  }
+}

@@ -1,0 +1,15 @@
+/* Helper CSS classes for specific use classes */
+.interaction-blocker {
+    /* Blocks all interaction under a z-index of 99 */
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    
+    /* Add a backdrop filter for cool effects XD */
+    backdrop-filter: blur(10px);
+}
+
+.no-scroll {
+    overflow: hidden;
+    height: 100%;
+}
