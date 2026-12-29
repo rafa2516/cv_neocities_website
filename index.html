@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oh I'm Neociting It</title>
+    <title>MUSIC</title>
     
     <!-- CSS IMPORTS -->
     <link rel="stylesheet" href="./css/globals/font.css">
@@ -22,7 +22,9 @@
     <script src="./js/content-left.js" defer></script>
     <script src="./js/icons.js" defer></script>
     <script src="./js/birds.js" defer></script>
-    
+    <script src="./js//pages.js" defer></script>
+    <script src="./js/mixer.js" defer></script>
+    <script src="./js//music-section.js" defer></script>
     
 </head>
 <body class="no-scroll">
@@ -40,9 +42,9 @@
         <header class="page-header">
             
             <!-- The Text -->
-            <h1 class="banner-birds-text">Click To Enter</h1> 
+            <h1 class="banner-birds-text " draggable="false">Click To Enter</h1> 
             <!-- The birds image -->
-            <img class="banner-birds" src="./assets/art/birds.png" alt="A cutout of 2 birds my brother drew.">
+            <img class="banner-birds" src="./assets/art/birds.png" alt="A cutout of 2 birds my brother drew." draggable="false">
             
             <h1 class="banner-heading">
                 <!-- FOR THE WAVE ANIMATION, YOU CAN CLOSE THIS! -->
@@ -58,47 +60,172 @@
         
         <section class="content-wrapper">
             <div class="content-left">
-                <div class="navigation-grid">
-                    <div class="navigation-panel">
-                        <div class="navigation-panel-frame"></div>
-                        <h1 class="navigation-panel--text">
-                            About
-                        </h1>
+                <div class="content-section">
+                    <div class="heading-wrapper">   
+                        <div class="back-button">
+                            <a href="">
+                                <
+                            </a>
+                        </div>
+                        <div class="content-heading">
+                            <a id="bio-button">
+                                Bio
+                            </a>
+                        </div>
+                        <div class="content-heading">
+                            <a id="music-button">
+                                Music
+                            </a>
+                        </div>
+                        <div class="content-heading">
+                            <a id="games-button">
+                                Games
+                            </a>
+                        </div>
+                        <div class="back-button">
+                            <a href="">
+                                >
+                            </a>
+                        </div>
+                    
                     </div>
-                    <div class="navigation-panel">
-                        <div class="navigation-panel-frame"></div>
-                        <h1 class="navigation-panel--text">
-                            Games
-                        </h1>
+                    <!-- BIO SECTION -->
+                    <div class="bio">
+                        <div class="content-body">
+                            <h2 class="bio-title">Greetings!</h2>
+                            <div class="bio-text-wrap">
+                                <div class="pfp-wrapper">
+                                    <img class="pfp" src="./assets/art/pfp.png" alt="My profile picture">
+                                    <p>Usual pfp</p>
+                                </div>
+                                <p>Hello! You can call me mecil or rafa. I'm a 19 year old university student from Indonesia who is looking to work in game development (I know, a daunting task).
+                                    But worry not, because I have the audacity of a honey badger fighting aganst a large black bear. Prod around the site to get to know more about me!
+                                </p>
+                            </div>
+                        </div>
+                        <div class="content-body">
+                            <h2 class="bio-title">Basic Info</h2>
+                            <p class="bio-description">07 baby, majors in computer science, timezone is UTC+7, he/him but someone called me a girl once and I did not feel weird about it, keyboardist, 
+                                favourite band is XTC.</p>
+                        </div>
                     </div>
-                    <div class="navigation-panel">
-                        <div class="navigation-panel-frame"></div>
-                        <h1 class="navigation-panel--text">
-                            Music
-                        </h1>
+
+                    <!-- MUSIC SECTION -->
+                    <div class="music">
+                        <div class="content-body">
+                            <h2 class="track-title">
+                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                <a href="https://youtu.be/QuEJeABd4L4" data-tooltip="Opens a youtube video">Gardens of Babylon</a>
+                            </h2>
+                            <p class="content-description">
+                                A Celeste inspired track made for the 4th Flowerjam. (My personal favourite!)
+                            </p>
+                            <div class="content-music-player-container">
+                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="gardens-of-babylon" draggable="false">
+                                <div class="progress-wrapper">
+                                    <canvas class="music-progress-canvas"></canvas>
+                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-body">
+                            <h2 class="track-title">
+                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                <a href="https://youtu.be/aS2n0q43PwY " data-tooltip="Opens a youtube video">Speed Limit</a>
+                            </h2>
+                            <p class="content-description">
+                                A jazz fusion track about how it feels to break speed limits. Of course, I do not condone such activities!
+                            </p>
+                            <div class="content-music-player-container">
+                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="speed-limit" draggable="false">
+                                <div class="progress-wrapper">
+                                    <canvas class="music-progress-canvas"></canvas>
+                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-body">
+                            <h2 class="track-title">
+                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                <a>Autumn Forest</a>
+                            </h2>
+                            <p class="content-description">
+                                A whimsical autumn forest track made for a game jam.
+                            </p>
+                            <div class="content-music-player-container">
+                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="autumn-forest" draggable="false">
+                                <div class="progress-wrapper">
+                                    <canvas class="music-progress-canvas"></canvas>
+                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-body">
+                            <h2 class="track-title">
+                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                <a href="https://youtu.be/xeEXalSey7s" data-tooltip="Opens a youtube video">Sunset Valley</a>
+                            </h2>
+                            <p class="content-description">
+                                A fast paced EDM track made for a racing game. 
+                            </p>
+                            <div class="content-music-player-container">
+                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="sunset-valley" draggable="false">
+                                <div class="progress-wrapper">
+                                    <canvas class="music-progress-canvas"></canvas>
+                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-body">
+                            <h2 class="track-title">
+                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                <a href="https://youtu.be/xeEXalSey7s" data-tooltip="Opens a youtube video">Battle Jingle!</a>
+                            </h2>
+                            <p class="content-description">
+                                A little post battle jingle suitable for any whimsical RPG!
+                            </p>
+                            <div class="content-music-player-container">
+                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="jingle" draggable="false">
+                                <div class="progress-wrapper">
+                                    <canvas class="music-progress-canvas"></canvas>
+                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="navigation-panel">
-                        <div class="navigation-panel-frame"></div>
-                        <h1 class="navigation-panel--text">
-                            Misc
-                        </h1>
-                    </div>
+
+                    <!-- GAMES SECTION -->
+                     <div class="games">
+                        <div class="content-body">
+                            <p>Under Construction Lol</p>
+                        </div>
+                     </div>
                 </div>
             </div>
             <div class="content-right">
                 <div class="mixer">
                     <div class="mixer-slider">
                         <h1 class="mixer-slider--text">Music</h1>
-                        <div class="slider">
-                            <img id="slider-head--music" src="./assets/art/slider_head.png" alt="">
-                            <img src="./assets/art/slider_body.png" alt="">
+                        <div class="slider-container">
+                            <div class="slider">
+                                <div class="slider-head--wrapper">
+                                    <img id="slider-head--music" src="./assets/art/slider_head.png" alt="" draggable="false">
+                                </div>
+                                <img src="./assets/art/slider_body.png" alt="" draggable="false">
+                            </div>
+                            <img id="mixer-button--music" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
                         </div>
                     </div>
                     <div class="mixer-slider">
-                        <h1 class="mixer-slider--text">SFX</h1>
-                        <div class="slider">
-                            <img id="slider-head--sfx" src="./assets/art/slider_head.png" alt="">
-                            <img src="./assets/art/slider_body.png" alt="">
+                        <h1 class="mixer-slider--text">Sfx</h1>
+                        <div class="slider-container">
+                            <div class="slider">
+                                <div class="slider-head--wrapper" id="slider-head--music-wrapper">
+                                    <img id="slider-head--sfx" src="./assets/art/slider_head.png" alt="" draggable="false">
+                                </div>
+                                <img src="./assets/art/slider_body.png" alt="" draggable="false">
+                            </div>
+                            <img id="mixer-button--sfx" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
                         </div>
                     </div>
                 </div>

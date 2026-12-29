@@ -28,23 +28,74 @@
         
     }
 
-    .slider {
-        position: relative;
-        width: 10vh;
+    /* Slider Container contains the SLIDER buttons, meter and on/off bar */
+    .slider-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
-    
-    .slider > img {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        
-        filter: var(--image-shadow-thin);
-    }
-        
-    /* So head stays on top */
-        .slider > img:nth-child(1) {
-            z-index: 2;
+
+        /* The slider portion itself (meter + head) */
+        .slider {
+            position: relative;
+            width: 10vh;
         }
 
+            /* The slider meter */
+            .slider > img {
+                position: absolute;
+                width: 10vh;
+            }
+        
+            /* The area where the slider head will increase in size */
+        .slider-head--wrapper {             
+            position: absolute;
+
+            width: 10vh;
+            height: 8vh;
+
+            transition: all 0.2s ease-in-out;
+        }
+
+            #slider-head--music-wrapper {
+                z-index: 3;
+
+                cursor: pointer;
+                transition: all 0.2s ease-in-out;
+            }
+
+            #slider-head--music-wrapper:hover {
+                transform: scale(1.06);
+            }
+
+        
+
+        /* The slider head */
+        .slider-head--wrapper > img {
+            user-select: none;
+
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10vh;
+            
+            filter: var(--image-shadow-thin);
+
+            z-index: 2;
+            inset: 0;
+        }
+
+    
+        /* The mixer buttons */
+        .slider-container > img {
+            cursor: pointer;
+
+            z-index: 2;
+            
+            
+            width: 60%;
+            margin-top: 39vh;
+
+            filter: var(--image-shadow-thin);
+        }
         

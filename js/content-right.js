@@ -56,5 +56,3 @@ window.addEventListener("scroll", () => {
         );
     }
 });
-
-

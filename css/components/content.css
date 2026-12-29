@@ -17,7 +17,7 @@
     display: flex;
     flex-direction: row;
     justify-content: center;
-    align-items: center;
+    align-items: center;    
     
     background-color: var(--col-green);
     border-radius: var(--border-radius);
@@ -52,6 +52,8 @@
         font-size: 3.2rem;
         font-weight: 1300;
         letter-spacing: 0.5rem;
+
+        border: 20px solid transparent;
         
         -webkit-text-stroke: 2.4px black;
         paint-order: stroke fill; 
@@ -64,4 +66,324 @@
         transform: scale(1.05);
         color: var(--col-pink);
         -webkit-text-stroke: 2.4px var(--col-pink);
+    }
+
+
+/* CONTENT TIME! (NOT NAVIGATION) */
+.content-section {
+    /* Makes the content section expand to fit its parent */
+    align-self: stretch;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 2%;
+} 
+
+.heading-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1.8vh;
+}
+
+.back-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    width: 2vh;
+    height: 1.7vh;
+    padding: 1.5%;
+    margin-bottom: 2vh;
+
+    background-color: var(--col-green);
+    border-radius: var(--border-radius); 
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
+
+    transition: all 0.12s ease-in;
+}
+
+    .back-button:hover {
+        transform: scale(1.09);
+    }
+
+    .back-button > a {
+        text-decoration: none;
+
+        color: var(--col-pink);
+        font-size: 1.9rem;
+        font-weight: 300;
+        letter-spacing: 0.1rem;
+
+        margin: 0 0;
+
+        border: 20px solid transparent;
+        
+        -webkit-text-stroke: 2.9px black;
+        paint-order: stroke fill; 
+    }
+
+.content-heading {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    width: 17.4vh;
+    height: 4.3vh;
+    padding: 1.5%;
+    margin-bottom: 2vh;
+
+    background-color: var(--col-green);
+    border-radius: var(--border-radius); 
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
+}
+
+    .content-heading > a {
+        position: relative;
+        cursor: pointer;
+
+        color: var(--col-green);
+        font-size: 2.9rem;
+        font-weight: bolder;
+        letter-spacing: 0.1rem;
+
+        margin: 0 0;
+        margin-bottom: 0.3vh;
+
+        border: 20px solid transparent;
+        
+        -webkit-text-stroke: 2.9px black;
+        paint-order: stroke fill; 
+
+        transition: all 0.2s ease-in-out;
+    }
+
+    .content-heading > a:hover {
+        transform: scale(1.07);
+    }
+
+.content-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5%;
+    margin-bottom: 1.8vh;
+
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    background-color: var(--col-green);
+    border-radius: var(--border-radius); 
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
+}
+
+.content-text {
+    color: var(--col-pink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.2rem;
+
+    margin: 0;
+
+    -webkit-text-stroke: 2.15px black;
+    paint-order: stroke fill; 
+}
+
+.track-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+
+    margin: 0;
+
+    gap: 1vh;
+}
+
+
+/* Arrow Down */
+.track-title > img {
+    user-select: none;
+
+    cursor: pointer;
+    filter: var(--image-shadow-thin);
+    transition: all 0.2 ease-in;
+}
+
+    .track-title > img:hover {
+        transform: scale(1.2);
+    }
+
+    .track-title > img.flipped {
+        transform: scaleY(-1);
+    }
+
+    .track-title > img.flipped:hover {
+        transform: scale(-1.2, -1.2);
+    }
+
+.track-title > a {
+    color: var(--col-green);
+    font-family: 'Vogue';
+
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.3rem;
+
+    -webkit-text-stroke: 2.1px black;
+    paint-order: stroke fill; 
+
+    transition: all 0.16s ease-out;
+}
+
+.content-description {
+    color: var(--col-blue);
+    font-family: 'Inter';
+    font-weight: 900;
+    font-size: 1.3rem;
+
+    margin: 0;
+    margin-top: 1vh;
+}
+
+.content-music-player-container {
+    display: flex;
+    flex-direction: row;
+    gap: 2vh;
+
+    transform: scale(0.9);
+    translate: -2vh;
+}
+
+
+    .music-play-button {
+        width: 10vh;
+        height: 10vh;
+        cursor: pointer;
+    }
+
+    .music-progress-bar {
+        z-index: 2;
+        position: absolute;
+        inset: 0;
+
+        width: 40vh;
+        height: 10vh;
+
+        pointer-events: none;
+    }
+
+
+.progress-wrapper {
+    position: relative;
+
+    width: 40vh;
+    height: 10vh;
+}
+
+.music-progress-canvas {
+    position: absolute;
+
+    top: 35%;
+    left: 0%;
+    width: 40vh;
+    height: 3.38vh;
+
+    image-rendering: pixelated;
+}
+
+
+/* BIO */
+.bio-title {
+    color: var(--col-pink);
+    font-family: 'Vogue';
+
+    margin: 0;
+
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.3rem;
+
+    -webkit-text-stroke: 2.1px black;
+    paint-order: stroke fill; 
+
+    transition: all 0.16s ease-out;
+}
+
+.bio-text-wrap {
+    margin-top: 1.8vh;
+
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+}
+
+.pfp-wrapper {
+    width: 11vh;
+    height: 11vh;;
+
+    margin-right: 2vh;
+}
+
+    /* Tooltip text */
+    .pfp-wrapper > p { 
+        font-family: "Inter";
+        font-weight: 900;
+        font-size: 0.8em;
+        color: var(--col-pink);
+        text-align: center;
+
+        margin: 0;
+
+        -webkit-text-stroke: 2.1px black;
+        paint-order: stroke fill; 
+    }
+
+
+    /* The pfp image itself */
+    .pfp {
+        width: 11vh;
+
+        border: 2.1px solid black;
+        border-radius: var(--border-radius);
+        margin: 0;
+        
+    }
+
+
+    .bio-text-wrap > p {
+        color: var(--col-blue);
+        font-weight: 600;
+        font-family: 'Inter', serif;
+        font-size: 1.29rem;
+
+        margin: 0;
+    }
+
+    .bio-description {
+        /* Contains the top margin */
+        color: var(--col-blue);
+        font-weight: 600;
+        font-family: 'Inter', serif;
+        font-size: 1.29rem;
+
+        margin: 0;
+        margin-top: 1.2vh;
     }

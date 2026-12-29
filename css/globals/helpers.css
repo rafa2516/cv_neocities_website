@@ -13,3 +13,7 @@
     overflow: hidden;
     height: 100%;
 }
+
+.hidden {
+    display: none !important;
+}

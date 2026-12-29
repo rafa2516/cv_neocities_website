@@ -57,7 +57,7 @@ body {
     box-shadow: 
         var(--box-shadow),
         var(--box-blur);
-    }
+}
 
 /* NOTE: ICONS SHOULD BE HERE VISUALLY, THEY ARE HANDLED IN ICONS.CSS */
 
@@ -69,14 +69,19 @@ body {
     gap: var(--content-margins);
     
     margin-top: var(--content-margins);
+    min-height: 0;
+    height: 60vh;
 }
 
 .content-left {
     /* CHILD of content-wrapper, handles the left section, contains the bulk of the content */
     flex: 7;
     
-    min-height: 60vh;
-    height: fit-content;
+    min-height: 0;
+    height: 60vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
     
     background-color: var(--col-blue);
     border-radius: var(--border-radius); 
@@ -90,6 +95,10 @@ body {
     flex-direction: row;
     justify-content: center;
     align-items: center;
+
+    /* Scrollbar */
+    scrollbar-width: 2px; 
+    scrollbar-color: var(--col-blue) var(--col-green);
 }
 
 .content-right {
@@ -102,7 +111,7 @@ body {
     flex: 1.75;
     align-self: flex-start;
     
-    height: 50vh;
+    height: 53.5vh;
     
     padding: 0.5%;
     
