@@ -1,5 +1,5 @@
 /* This stylesheet handles container layout logic */
-@import url(/css/globals/globals.css);
+@import url(./css/globals/globals.css);
 
 
 body {
@@ -27,7 +27,7 @@ body {
     inset: 0;
     z-index: -1;
 
-    background-image: url("/assets/art/flower_wallpaper.jpg");
+    background-image: url("../../assets/art/flower_wallpaper.jpg");
     background-repeat: repeat;
     background-position: top left;
     background-size: 20vh 20vh;
