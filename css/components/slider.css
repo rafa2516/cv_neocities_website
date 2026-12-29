@@ -85,9 +85,8 @@
             inset: 0;
         }
 
-    
         /* The mixer buttons */
-        .slider-container > img {
+        .slider-container > img:first-of-type {
             cursor: pointer;
 
             z-index: 2;
@@ -98,4 +97,16 @@
 
             filter: var(--image-shadow-thin);
         }
+
+        /* The loop button! */
+        #mixer-button--music-loop {
+            cursor: pointer;
+            
+            margin-top: 0.8vh;
+            width: 5vh;
+
+            filter: var(--image-shadow-thin);
+        }
+        
+        
         

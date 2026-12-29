@@ -225,7 +225,7 @@
 
     cursor: pointer;
     filter: var(--image-shadow-thin);
-    transition: all 0.2 ease-in;
+    transition: all 0.2s ease-in;
 }
 
     .track-title > img:hover {
@@ -239,6 +239,27 @@
     .track-title > img.flipped:hover {
         transform: scale(-1.2, -1.2);
     }
+
+
+/* The black youtube pixel art thingy */
+/* Use a more specific selector so its hover gets overriden! */
+.track-title > img.youtube-icon-black {
+    image-rendering: pixelated;
+    cursor: default;
+    transform: translate(0, -0.6vh);
+    margin: 0;
+    padding: 0;
+
+    width: 6vh;
+
+    filter: none;
+
+    transition: none;
+}
+
+.track-title > img.youtube-icon-black:hover {
+    /* Nothing ever happens */
+}
 
 .track-title > a {
     color: var(--col-green);
@@ -267,18 +288,57 @@
 .content-music-player-container {
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap: 2vh;
 
     transform: scale(0.9);
     translate: -2vh;
 }
 
-
     .music-play-button {
         width: 10vh;
         height: 10vh;
         cursor: pointer;
     }
+
+
+    .music-time-arrow {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        margin: 0;
+        padding: 0;
+    }
+
+    .music-time-arrow > img {
+        cursor: pointer;
+        user-select: none;
+
+        width: 5vh;
+        height: 5vh;
+
+        margin: 0;
+
+        transition: all 0.2s ease-in-out;
+    }
+
+        .music-time-arrow > img:hover {
+            transform: scale(1.09);
+        }
+
+    .music-time-arrow > p {
+        pointer-events: none;
+        user-select: none;
+
+        color: var(--col-pink);
+        font-weight: 900;
+        font-size: 2.4rem;
+
+        -webkit-text-stroke: 2.1px black;
+        paint-order: stroke fill; 
+    }
+
 
     .music-progress-bar {
         z-index: 2;

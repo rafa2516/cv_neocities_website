@@ -8,6 +8,7 @@ const sfxPools = new Map();
 const songs = new Map();
 let currentSong = null;
 let progressAnimation = null;
+let isLoopEnabled = true;
 
 // -- BUSES -- //
 // Master Bus
@@ -73,12 +74,27 @@ MIXER_BUTTON_MUSIC.addEventListener(("click"), () => {
     }
 })
 
+LOOP_BUTTON.addEventListener(("click"), () => {
+    playSfx("click")
+    isLoopEnabled = !isLoopEnabled;
+
+    // Apply setting to every registered song
+    songs.forEach((audio) => {
+        audio.loop = isLoopEnabled;
+    });
+
+    // Visual states
+    LOOP_BUTTON.src = isLoopEnabled
+        ? "./assets/art/loop_on.png"
+        : "./assets/art/loop_off.png";
+});
+
 
 // music
 MUSIC_PLAY_BUTTON.forEach((button) => {
     button.addEventListener("click", async (event) => {
 
-        const playerContainer = button.parentElement;
+        const playerContainer = button.parentElement;   
         const progressWrapper = playerContainer.querySelector("div");
         const canvas = progressWrapper.querySelector("canvas");
 
@@ -88,15 +104,50 @@ MUSIC_PLAY_BUTTON.forEach((button) => {
     });
 });
 
+ARROW_LEFT.forEach((button) => {
+    button.addEventListener("click", () => {
 
-// userInteractionComplete is a custom dispatch event, defined in birds.js
-document.addEventListener("userInteractionComplete", async () => {
-    // Resume the audiocontext after a user surely has clicked
-    await audioContext.resume();
-    // plays and loops main bgm
-    bgMusic.play().catch(error => {
-        console.error("Playback blocked by browser:", error);
+        if (currentSong === null) return;
+
+        const audio = songs.get(currentSong);
+        if (!audio) return;
+
+        audio.currentTime = Math.max(0, audio.currentTime - 5);
     });
+});
+
+ARROW_RIGHT.forEach((button) => {
+    button.addEventListener("click", () => {
+        if (currentSong === null) return;
+
+        const audio = songs.get(currentSong);
+        if (!audio) return;
+
+        audio.currentTime = Math.min(
+            audio.duration,
+            audio.currentTime + 5
+        );
+    });
+});
+
+
+document.addEventListener("userInteractionComplete", async () => {
+    await audioContext.resume();
+
+    const songId = "jingle";
+
+    const canvas = document.querySelector(
+        `.music-play-button[data-song="${songId}"]`
+    )?.parentElement.querySelector(".music-progress-canvas");
+
+    if (!canvas) {
+        console.error("Canvas not found for:", songId);
+        return;
+    }
+
+    await toggleMusic(songId, canvas);
+
+    updatePlayerVisual(songId)
 });
 
 
@@ -105,12 +156,20 @@ function registerSong(id, path) {
     // Registers each song once to the music bus
     const audio = new Audio(path);
 
-    audio.loop = true;
+    audio.loop = isLoopEnabled;
 
     const source = audioContext.createMediaElementSource(audio);
     source.connect(musicBus);
 
     songs.set(id, audio);
+
+    audio.addEventListener("ended", () => {
+        window.dispatchEvent(new CustomEvent("songEnded", {
+            detail: {
+                songId: id
+            }
+        }));
+    });
 
     return new Promise((resolve) => {
         audio.addEventListener("loadedmetadata", () => {
@@ -270,6 +329,22 @@ function updateProgress(canvas) {
 }
 
 
+// Visual helpers
+function updatePlayerVisual(songId) {
+    MUSIC_PLAY_BUTTON.forEach((button) => {
+        const isSelected = button.dataset.song === songId;
+
+        button.src = isSelected ? PAUSE_SRC : PLAY_SRC;
+
+        const heading = button.parentElement.parentElement.querySelector("h2 a");
+
+        if (heading) {
+            heading.style.color = isSelected ? "#e1cece" : "#8ec6a0";
+        }
+    });
+}
+
+
 // -- MAIN -- //
 // Register sfx pools
 const sfxInitialization = Promise.all([
@@ -302,3 +377,8 @@ registerSong(
     "jingle", 
     "./assets/audio/jingle.ogg"
 );
+
+// Misc
+LOOP_BUTTON.src = isLoopEnabled
+    ? "./assets/art/loop_on.png"
+    : "./assets/art/loop_off.png";
