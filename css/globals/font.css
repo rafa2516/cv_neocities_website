@@ -15,7 +15,7 @@
 
 @font-face {
     font-family: 'Inter';
-    src: url("/assets/fonts/Inter/inter.ttf") format("truetype");
+    src: url("../../assets/fonts/Inter/inter.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -23,7 +23,7 @@
 
 @font-face {
     font-family: 'Showboat';
-    src: url(/assets/fonts/showboat/Showboat.ttf) format("truetype");
+    src: url(../../assets/fonts/showboat/Showboat.ttf) format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -31,7 +31,7 @@
 
 @font-face {
     font-family: 'Vogue';
-    src: url(/assets/fonts/vogue/Vogue-Regular.otf) format("opentype");
+    src: url(../../assets/fonts/vogue/Vogue-Regular.otf) format("opentype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
