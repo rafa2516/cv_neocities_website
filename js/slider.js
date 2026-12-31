@@ -1,4 +1,85 @@
+
 // Script controls the slider movement
 
 
 
+
+function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+}
+
+
+// Music
+function handleMusicSliderMove(event) {
+    const parent = SLIDER_HEAD_MUSIC.parentElement;
+    const parentRect = parent.getBoundingClientRect();
+
+    const sliderHeight = SLIDER_HEAD_MUSIC.offsetHeight;
+    const maxY = parentRect.height - sliderHeight;
+
+    // Keep center of the slider head aligned with the pointer
+    const y = event.clientY - parentRect.top - (sliderHeight / 2);
+    const clampedY = clamp(y, 0, maxY);
+
+    // Convert to percentage of the parent's full height
+    const percentage = parentRect.height > 0
+        ? (clampedY / parentRect.height) * 100
+        : 0;
+
+    SLIDER_HEAD_MUSIC.style.top = `${percentage}%`;
+    let volume = 0.75 - (percentage * 0.75)/100;
+    setMusicVolume(volume);
+}
+
+SLIDER_HEAD_MUSIC.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    SLIDER_HEAD_MUSIC.setPointerCapture(event.pointerId);
+
+    document.addEventListener("pointermove", handleMusicSliderMove);
+});
+
+SLIDER_HEAD_MUSIC.addEventListener("pointerup", () => {
+    document.removeEventListener("pointermove", handleMusicSliderMove);
+});
+
+SLIDER_HEAD_MUSIC.addEventListener("pointercancel", () => {
+    document.removeEventListener("pointermove", handleMusicSliderMove);
+});
+
+
+// SFX
+function handleSfxSliderMove(event) {
+    const parent = SLIDER_HEAD_SFX.parentElement;
+    const parentRect = parent.getBoundingClientRect();
+
+    const sliderHeight = SLIDER_HEAD_SFX.offsetHeight;
+    const maxY = parentRect.height - sliderHeight;
+
+    // Keep the center of the slider head aligned with the pointer
+    const y = event.clientY - parentRect.top - (sliderHeight / 2);
+    const clampedY = clamp(y, 0, maxY);
+
+    // Convert to percentage of the parent's full height
+    const percentage = parentRect.height > 0
+        ? (clampedY / parentRect.height) * 100
+        : 0;
+
+    SLIDER_HEAD_SFX.style.top = `${percentage}%`;
+    let volume = 0.75 - (percentage * 0.75)/100;
+    setSfxVolume(volume);
+}
+
+SLIDER_HEAD_SFX.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    SLIDER_HEAD_SFX.setPointerCapture(event.pointerId);
+
+    document.addEventListener("pointermove", handleSfxSliderMove);
+});
+
+SLIDER_HEAD_SFX.addEventListener("pointerup", () => {
+    document.removeEventListener("pointermove", handleSfxSliderMove);
+});
+
+SLIDER_HEAD_SFX.addEventListener("pointercancel", () => {
+    document.removeEventListener("pointermove", handleSfxSliderMove);
+});

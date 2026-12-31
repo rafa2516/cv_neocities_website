@@ -19,11 +19,37 @@ const TRACK_TITLE = document.querySelectorAll(".track-title")
 
 // Mixer
 const SLIDER_CONTAINER = document.querySelectorAll(".slider-container")
-const SLIDER_HEAD_MUSIC_WRAPPER = document.getElementById(".slider-head--music-wrapper");
 const SLIDER_HEAD_MUSIC = document.getElementById("slider-head--music")
 const SLIDER_HEAD_SFX = document.getElementById("slider-head--sfx")
-
 const LOOP_BUTTON = document.getElementById("mixer-button--music-loop")
 
 
-// Variables
+// Volume
+let musicVolume = 0.75;
+let sfxVolume = 1;
+let isMusicMuted = false;
+let isSfxMuted = false;
+
+const volumeListeners = new Set();
+
+function subscribeToVolume(callback) {
+    volumeListeners.add(callback);
+    return () => volumeListeners.delete(callback);
+}
+
+function notifyVolumeListeners() {
+    volumeListeners.forEach(callback => callback({
+        musicVolume,
+        sfxVolume
+    }));
+}
+
+function setMusicVolume(value) {
+    musicVolume = value;
+    notifyVolumeListeners();
+}
+
+function setSfxVolume(value) {
+    sfxVolume = value;
+    notifyVolumeListeners();
+}

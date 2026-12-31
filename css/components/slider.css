@@ -5,13 +5,15 @@
 .mixer {
     display: flex;
     flex-direction: row;
-    gap: 0.2vh;
+
     justify-content: center;
+    gap: 0.2vh;
 }
 
 .mixer-slider {
     display: flex;
     flex-direction: column;
+
     align-items: center;
 }
 
@@ -25,7 +27,6 @@
         
         -webkit-text-stroke: 2.4px black;
         paint-order: stroke fill; 
-        
     }
 
     /* Slider Container contains the SLIDER buttons, meter and on/off bar */
@@ -33,6 +34,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+
     }
 
         /* The slider portion itself (meter + head) */
@@ -40,6 +42,7 @@
             position: relative;
 
             width: 10vh;
+            height: 40vh;
         }
 
         /* The slider meter AND slider heads  */
@@ -60,23 +63,11 @@
                 top: 0vh;
 
                 width: 3vh;
-            }
-        
-        /* The area where the slider head will increase in size */
-        .slider-head--wrapper {             
-            position: absolute;
-
-            width: 10vh;
-            height: 8vh;
-
-            transition: all 0.2s ease-in-out;
-        }
-
-            #slider-head--music-wrapper {
-                z-index: 3;
 
                 cursor: pointer;
-                transition: all 0.2s ease-in-out;
+                user-select: none;
+                -webkit-user-drag: none;
+                touch-action: none;
             }
 
 
@@ -86,8 +77,6 @@
             
             width: 60%;
 
-            margin-top: 41vh;
-            
             filter: var(--image-shadow-thin);
             
             cursor: pointer;

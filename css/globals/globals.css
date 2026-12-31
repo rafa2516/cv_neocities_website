@@ -7,6 +7,7 @@
     --col-darker-pink: #3c558b;
     --col-dark-blue: #1d7b80;
     --col-header: #e1cece;
+    --col-content-left: #1e999f;
 
     /* margin values */
     --margin-vertical: 1.5%;
@@ -33,6 +34,7 @@
     --col-darker-pink: #3c558b;
     --col-dark-blue: #1d7b80;
     --col-header: #1e767a;
+    --col-content-left: #3c3d3d;
 
     /* margin values */
     --margin-vertical: 1.5%;

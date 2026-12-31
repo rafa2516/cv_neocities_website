@@ -91,6 +91,14 @@
         var(--box-blur);
 }
 
+    /* SPECIAL: FOR FLOWERJAM */
+    .content-heading.flower-heading {
+        background-image: url("../../assets/art/christmas_wallpaper.jpg");
+        background-size: cover;      
+        background-position: center;  
+        background-repeat: no-repeat; 
+    }
+
     .content-heading > a {
         position: relative;
         cursor: pointer;

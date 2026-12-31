@@ -23,7 +23,7 @@ sfxBus.connect(masterBus);
 // Music bus
 const musicBus = audioContext.createGain();
 musicBus.connect(masterBus); 
-musicBus.gain.value = 0.75;
+musicBus.gain.value = musicVolume;
 
 
 // -- LISTENERS -- //
@@ -77,21 +77,20 @@ const mixerButtonOff = "../assets/art/mixer_button_off.png";
 
 MIXER_BUTTON_SFX.addEventListener(("click"), () => {
     if (sfxBus.gain.value > 0.0) {
-        sfxBus.gain.value = 0;
+        muteSfx();
         MIXER_BUTTON_SFX.src = mixerButtonOff;
     } else {
-        sfxBus.gain.value = 0.75;
+        unmuteSfx();
         MIXER_BUTTON_SFX.src = mixerButtonOn;
     }
 })
 
 MIXER_BUTTON_MUSIC.addEventListener(("click"), () => {
     if (musicBus.gain.value > 0.0) {
-        MIXER_BUTTON_MUSIC.src = 
-        musicBus.gain.value = 0;
+        muteMusic();
         MIXER_BUTTON_MUSIC.src = mixerButtonOff;
     } else {
-        musicBus.gain.value = 0.75;
+        unmuteMusic();
         MIXER_BUTTON_MUSIC.src = mixerButtonOn;
     }
 })
@@ -200,7 +199,38 @@ document.addEventListener("userInteractionComplete", async () => {
 });
 
 
+// Callback for volume change
+const unsubscribe = subscribeToVolume(({ musicVolume, sfxVolume }) => {
+    console.log("Music:", musicVolume);
+    console.log("SFX:", sfxVolume);
+
+    musicBus.gain.value = isMusicMuted ? 0 : musicVolume;
+    sfxBus.gain.value = isSfxMuted ? 0 : sfxVolume;
+});
+
+
+
 // -- HELPERS -- //
+function muteMusic() {
+    isMusicMuted = true;
+    musicBus.gain.value = 0;
+}
+
+function unmuteMusic() {
+    isMusicMuted = false;
+    musicBus.gain.value = musicVolume;
+}
+
+function muteSfx() {
+    isSfxMuted = true;
+    sfxBus.gain.value = 0;
+}
+
+function unmuteSfx() {
+    isSfxMuted = false;
+    sfxBus.gain.value = sfxVolume;
+}
+
 function registerSong(id, path) {
     // Registers each song once to the music bus
     const audio = new Audio(path);
@@ -413,8 +443,8 @@ function updatePlayerVisual(songId) {
 // -- MAIN -- //
 // Register sfx pools
 const sfxInitialization = Promise.all([
-    initSfxPool("hover", "./assets/audio/hover.wav", 0.5, 3),
-    initSfxPool("click", "./assets/audio/click.wav", 0.45, 3),
+    initSfxPool("hover", "./assets/audio/sfx/hover.wav", 0.5, 3),
+    initSfxPool("click", "./assets/audio/sfx/click.wav", 0.45, 3),
 ]);
 
 // Register songs
@@ -461,6 +491,37 @@ registerSong(
 registerSong(
     "adofai",
     "./assets/audio/adofai.mp3"
+)
+
+// Jam Songs
+registerSong(
+    "jam-1",
+    "./assets/audio/jam/jam_1.mp3"
+)
+
+registerSong(
+    "jam-2",
+    "./assets/audio/jam/jam_2.mp3"
+)
+
+registerSong(
+    "jam-3",
+    "./assets/audio/jam/jam_3.mp3"
+)
+
+registerSong(
+    "jam-4",
+    "./assets/audio/jam/jam_4.mp3"
+)
+
+registerSong(
+    "jam-5",
+    "./assets/audio/jam/jam_5.mp3"
+)
+
+registerSong(
+    "jam-6",
+    "./assets/audio/jam/jam_6.mp3"
 )
 
 
