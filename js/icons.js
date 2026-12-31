@@ -18,6 +18,8 @@ ICONS.forEach((icon, index) => {
         case 4:
             window.location.href = "https://www.last.fm/user/Dubiousmandem";
             break;
+        case 5:
+            window.location.href = "https://discord.com/users/489934304449921025";
         default:
             break;
     }

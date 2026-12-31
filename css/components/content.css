@@ -1,75 +1,3 @@
-.navigation-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    row-gap: 2vh;
-    column-gap: 2vh;
-    
-    margin: 0;
-    
-    justify-content: center;
-    align-items: center;
-}
-
-.navigation-panel {
-    position: relative;
-    
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;    
-    
-    background-color: var(--col-green);
-    border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
-        
-    height: 27vh;
-    width: 40vh;
-}
-
-    .navigation-panel-frame {
-        cursor: pointer;
-        
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-
-        background-image: url("../../assets/art/frame.png");
-        background-size: 100% 100%;
-        background-repeat: no-repeat;
-
-        border-radius: var(--border-radius);
-        box-shadow: 0px 0px 5px 5px rgba(0,0,0,0.55);
-        pointer-events: none;
-        
-        opacity: 1;
-    }
-
-    .navigation-panel--text {
-        cursor: pointer;
-        
-        color: var(--col-blue);
-        font-size: 3.2rem;
-        font-weight: 1300;
-        letter-spacing: 0.5rem;
-
-        border: 20px solid transparent;
-        
-        -webkit-text-stroke: 2.4px black;
-        paint-order: stroke fill; 
-        
-        transition: all 0.23s ease-in-out;
-    }
-    
-    /* A js script will listen for this hover as well */
-    .navigation-panel--text:hover {
-        transform: scale(1.05);
-        color: var(--col-pink);
-        -webkit-text-stroke: 2.4px var(--col-pink);
-    }
-
-
-/* CONTENT TIME! (NOT NAVIGATION) */
 .content-section {
     /* Makes the content section expand to fit its parent */
     align-self: stretch;
@@ -100,11 +28,13 @@
 .back-button {
     display: flex;
     flex-direction: row;
+
     justify-content: center;
     align-items: center;
 
     width: 2vh;
     height: 1.7vh;
+
     padding: 1.5%;
     margin-bottom: 2vh;
 
@@ -114,7 +44,11 @@
         var(--box-shadow),
         var(--box-blur);
 
-    transition: all 0.12s ease-in;
+    transition: transform 0.12s ease-in;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
 }
 
     .back-button:hover {
@@ -122,19 +56,21 @@
     }
 
     .back-button > a {
-        text-decoration: none;
-
-        color: var(--col-pink);
+        margin: 0 0;
+        
+        color: #e1cece;
         font-size: 1.9rem;
         font-weight: 300;
         letter-spacing: 0.1rem;
-
-        margin: 0 0;
+        text-decoration: none;
 
         border: 20px solid transparent;
-        
         -webkit-text-stroke: 2.9px black;
         paint-order: stroke fill; 
+
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
     }
 
 .content-heading {
@@ -144,7 +80,7 @@
     align-items: center;
 
     width: 17.4vh;
-    height: 4.3vh;
+    height: 3.1vh;
     padding: 1.5%;
     margin-bottom: 2vh;
 
@@ -160,7 +96,7 @@
         cursor: pointer;
 
         color: var(--col-green);
-        font-size: 2.9rem;
+        font-size: 2.5rem;
         font-weight: bolder;
         letter-spacing: 0.1rem;
 
@@ -172,21 +108,56 @@
         -webkit-text-stroke: 2.9px black;
         paint-order: stroke fill; 
 
-        transition: all 0.2s ease-in-out;
+        transition: transform color 0.2s ease-in-out;
     }
 
     .content-heading > a:hover {
         transform: scale(1.07);
     }
 
+
+.content-body-wrapper {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 3vh;
+    padding-top: 1vh;
+    margin-bottom: 1.5vh;
+
+    background-color: var(--col-pink);
+    border-radius: var(--border-radius); 
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
+
+    user-select: none;
+}
+
+.content-body-wrapper > h1 {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--col-blue);
+
+
+    -webkit-text-stroke: 1.02px var(--col-green);
+    paint-order: stroke fill; 
+}
+
 .content-body {
     display: flex;
     flex-direction: column;
-    padding: 1.5%;
-    margin-bottom: 1.8vh;
-
+    gap: 0.6vh;
+    
     justify-content: flex-start;
     align-items: flex-start;
+
+    width: 107vh;
+    
+    margin-bottom: 1.8vh;
+    padding: 1.5%;
 
     background-color: var(--col-green);
     border-radius: var(--border-radius); 
@@ -215,7 +186,7 @@
 
     margin: 0;
 
-    gap: 1vh;
+    gap: 2vh;
 }
 
 
@@ -225,7 +196,7 @@
 
     cursor: pointer;
     filter: var(--image-shadow-thin);
-    transition: all 0.2s ease-in;
+    transition: transform 0.2s ease-in;
 }
 
     .track-title > img:hover {
@@ -240,27 +211,44 @@
         transform: scale(-1.2, -1.2);
     }
 
+/* Youtube anchor wrapper */
+.track-title > a:nth-of-type(2) {
+    display: inline-block;
+    
+    line-height: 1vh;
+    height: fit-content;
 
-/* The black youtube pixel art thingy */
+    /* Ugly but how else do I fix it bruh */
+    transform: translateY(-0.5vh);
+}
+
+/* Link icons (e.g. Youtube, Itch) */
 /* Use a more specific selector so its hover gets overriden! */
 .track-title > img.youtube-icon-black {
-    image-rendering: pixelated;
-    cursor: default;
-    transform: translate(0, -0.6vh);
+    width: 6vh;
+    
     margin: 0;
     padding: 0;
-
-    width: 6vh;
-
+    transform: translate(0, -0.6vh);
+    
     filter: none;
-
+    image-rendering: pixelated;
+    
     transition: none;
+    
+    cursor: pointer;
+
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
 }
 
-.track-title > img.youtube-icon-black:hover {
-    /* Nothing ever happens */
-}
+    .track-title > img.youtube-icon-black:hover {
+        /* Nothing ever happens */
+    }
 
+/* Track title text */
 .track-title > a {
     color: var(--col-green);
     font-family: 'Vogue';
@@ -272,7 +260,7 @@
     -webkit-text-stroke: 2.1px black;
     paint-order: stroke fill; 
 
-    transition: all 0.16s ease-out;
+    transition: color 0.16s ease-out;
 }
 
 .content-description {
@@ -285,91 +273,140 @@
     margin-top: 1vh;
 }
 
+
 .content-music-player-container {
     display: flex;
     flex-direction: row;
-    align-items: center;
-    gap: 2vh;
 
-    transform: scale(0.9);
-    translate: -2vh;
+    justify-content: center;
+
+    gap: 2vh;
 }
 
-    .music-play-button {
-        width: 10vh;
-        height: 10vh;
-        cursor: pointer;
-    }
+.music-play-button {
+    width: 10vh;
+    height: 10vh;
+    
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
 
+/* Contains the progress bar AND time arrows */
+/* These are divided into 2 rows */
+.progress-wrapper {
+    position: relative;
+    
+    display: grid;
+    grid-template-rows: 1fr auto;
+    
+    justify-content: flex-start;
+    align-items: center;
 
-    .music-time-arrow {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
+    margin-top: 1vh;
+
+    gap: 1vh;
+
+    width: fit-content;
+    height: fit-content; 
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ROW 1 - PROGRESS BAR */
+.progress-display {
+    position: relative;
+
+    display: block;
+
+    width: 94vh;
+    height: 4vh;
+
+    margin: 0;
+    padding: 0;
+}
+
+    .music-progress-bar {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        
+        width: 100%;
+        height: 100%;
+
+        object-fit: fill;
 
         margin: 0;
         padding: 0;
+        
+        image-rendering: pixelated;
+
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
     }
+
+    .music-progress-canvas {
+        position: absolute;
+        
+        width: 100%;
+        height: 100%;
+
+        image-rendering: pixelated;
+    }
+
+
+/* ROW 2 - TIME CONTROLS/ARROWS */
+.music-time-arrow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 1vh;
+
+    margin: 0;
+    padding: 0;
+}
 
     .music-time-arrow > img {
-        cursor: pointer;
-        user-select: none;
-
-        width: 5vh;
-        height: 5vh;
+        width: 3.1vh;
+        height: 3.1vh;
 
         margin: 0;
+        
+        transition: transform 0.2s ease-in-out;
 
-        transition: all 0.2s ease-in-out;
+        image-rendering: pixelated;
+
+        cursor: pointer;
+        user-select: none;
     }
 
-        .music-time-arrow > img:hover {
-            transform: scale(1.09);
-        }
+    .music-time-arrow > img:hover {
+        transform: scale(1.09);
+    }
 
     .music-time-arrow > p {
-        pointer-events: none;
-        user-select: none;
+        margin: 0;
+        padding: 0;
 
-        color: var(--col-pink);
+        line-height: 0.1;
+
+        color: #e1cece;
         font-weight: 900;
         font-size: 2.4rem;
-
+        
         -webkit-text-stroke: 2.1px black;
         paint-order: stroke fill; 
-    }
-
-
-    .music-progress-bar {
-        z-index: 2;
-        position: absolute;
-        inset: 0;
-
-        width: 40vh;
-        height: 10vh;
-
+        
         pointer-events: none;
+        user-select: none;
     }
-
-
-.progress-wrapper {
-    position: relative;
-
-    width: 40vh;
-    height: 10vh;
-}
-
-.music-progress-canvas {
-    position: absolute;
-
-    top: 35%;
-    left: 0%;
-    width: 40vh;
-    height: 3.38vh;
-
-    image-rendering: pixelated;
-}
-
+    
 
 /* BIO */
 .bio-title {

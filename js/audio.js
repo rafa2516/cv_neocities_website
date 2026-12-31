@@ -1,21 +1,22 @@
-// TODO:
-// MAJOR REFACTOR, load sounds into a buffer instead of creating
-// a new instance every time!
+// This script handles site-wide audio
 
+
+// -- Variables and Constants -- // 
 const audioContext = new AudioContext();
 const sfxPools = new Map();
-
 const songs = new Map();
+
 let currentSong = null;
 let progressAnimation = null;
 let isLoopEnabled = true;
 
-// -- BUSES -- //
+
+// -- Bus Init -- //
 // Master Bus
 const masterBus = audioContext.createGain();
 masterBus.connect(audioContext.destination);
 
-// SFX bus
+// Sfx bus
 const sfxBus = audioContext.createGain();
 sfxBus.connect(masterBus);
 
@@ -24,53 +25,74 @@ const musicBus = audioContext.createGain();
 musicBus.connect(masterBus); 
 musicBus.gain.value = 0.75;
 
+
 // -- LISTENERS -- //
-// sfx
+// Sfx Listeners
 ICONS.forEach((icon) => {
     icon.addEventListener("mouseenter", () => {
-        playSfx("hover")
+        playSfx("hover");
     });
 });
 
 NAV_CONTAINER_TEXTS.forEach((text) => {
     text.addEventListener("mouseenter", () => {
-        playSfx("hover")
+        playSfx("hover");
     })
 })
 
 SLIDER_CONTAINER.forEach((sliderContainer) => {
-    let mixerButton = sliderContainer.querySelector(':scope > img')
+    let mixerButton = sliderContainer.querySelector(':scope > img');
     mixerButton.addEventListener("click", () => {
-        playSfx("click")
+        playSfx("click");
     })
 })
 
 ARROW_DOWN.forEach((arrow) => {
     arrow.addEventListener("click", () => {
-        playSfx("click")
+        playSfx("click");
     });
 })
 
 CONTENT_HEADING.forEach((heading) => {
-    let text = heading.querySelector(':scope > a')
+    let text = heading.querySelector(':scope > a');
     text.addEventListener("mouseenter", () => {
-        playSfx("hover")
+        playSfx("hover");
     })
 })
+
+CONTENT_HEADING.forEach((heading) => {
+    let text = heading.querySelector(':scope > a');
+    text.addEventListener("click", () => {
+        playSfx("click")
+    })
+})
+
+
+// MIXER BUTTON'S VISUAL FLIPS ARE HANDLED HERE TOO
+const MIXER_BUTTON_MUSIC = document.getElementById("mixer-button--music");
+const MIXER_BUTTON_SFX = document.getElementById("mixer-button--sfx");
+
+const mixerButtonOn = "../assets/art/mixer_button_on.png";
+const mixerButtonOff = "../assets/art/mixer_button_off.png";
 
 MIXER_BUTTON_SFX.addEventListener(("click"), () => {
     if (sfxBus.gain.value > 0.0) {
         sfxBus.gain.value = 0;
+        MIXER_BUTTON_SFX.src = mixerButtonOff;
     } else {
         sfxBus.gain.value = 0.75;
+        MIXER_BUTTON_SFX.src = mixerButtonOn;
     }
 })
 
 MIXER_BUTTON_MUSIC.addEventListener(("click"), () => {
     if (musicBus.gain.value > 0.0) {
+        MIXER_BUTTON_MUSIC.src = 
         musicBus.gain.value = 0;
+        MIXER_BUTTON_MUSIC.src = mixerButtonOff;
     } else {
         musicBus.gain.value = 0.75;
+        MIXER_BUTTON_MUSIC.src = mixerButtonOn;
     }
 })
 
@@ -104,21 +126,44 @@ MUSIC_PLAY_BUTTON.forEach((button) => {
     });
 });
 
+
+// Time Controls
 ARROW_LEFT.forEach((button) => {
     button.addEventListener("click", () => {
-
         if (currentSong === null) return;
+        
+        let arrowParent = button.parentElement;
+        let progressWrapper = arrowParent.parentElement;
+        let musicPlayerContainer = progressWrapper.parentElement;
+        let musicPlayButton = musicPlayerContainer.querySelector("img");
+
+        if ( musicPlayButton.dataset.song !== currentSong) return;
+
+        const canvas = musicPlayerContainer.querySelector("canvas");
+        if (!canvas) return;
 
         const audio = songs.get(currentSong);
         if (!audio) return;
 
         audio.currentTime = Math.max(0, audio.currentTime - 5);
+
+        refreshProgress(canvas);
     });
 });
 
 ARROW_RIGHT.forEach((button) => {
     button.addEventListener("click", () => {
         if (currentSong === null) return;
+        
+        let arrowParent = button.parentElement;
+        let progressWrapper = arrowParent.parentElement;
+        let musicPlayerContainer = progressWrapper.parentElement;
+        let musicPlayButton = musicPlayerContainer.querySelector("img");
+
+        if ( musicPlayButton.dataset.song !== currentSong) return;
+
+        const canvas = musicPlayerContainer.querySelector("canvas");
+        if (!canvas) return;
 
         const audio = songs.get(currentSong);
         if (!audio) return;
@@ -127,14 +172,18 @@ ARROW_RIGHT.forEach((button) => {
             audio.duration,
             audio.currentTime + 5
         );
+
+        refreshProgress(canvas);
     });
 });
 
 
+
+// Dictate which song plays on start
 document.addEventListener("userInteractionComplete", async () => {
     await audioContext.resume();
 
-    const songId = "jingle";
+    const songId = "the-web";
 
     const canvas = document.querySelector(
         `.music-play-button[data-song="${songId}"]`
@@ -191,15 +240,19 @@ async function toggleMusic(id, canvas) {
 
     cancelAnimationFrame(progressAnimation);
 
-    // Click pauses song
     if (currentSong === id) {
+        // Pausing
         if (!selectedSong.paused) {
             selectedSong.pause();
-            cancelAnimationFrame(progressAnimation);
+            refreshProgress(canvas);
+
             return;
+         // Resuming
         } else {
             await selectedSong.play();
             updateProgress(canvas);
+            updatePlayerVisual(id);
+
             return;
         }
     }
@@ -223,9 +276,11 @@ async function toggleMusic(id, canvas) {
 
     currentSong = id;
 
+    // Start a different song
     try {
         await selectedSong.play();
         updateProgress(canvas);
+        updatePlayerVisual(id);
     } catch (error) {
         console.error("Music playback failed:", error);
     }
@@ -330,6 +385,16 @@ function updateProgress(canvas) {
 
 
 // Visual helpers
+function refreshProgress(canvas) {
+    if (currentSong === null) return;
+
+    const audio = songs.get(currentSong);
+
+    if (!audio || !Number.isFinite(audio.duration)) return;
+
+    drawProgress(canvas, audio.currentTime / audio.duration);
+}
+
 function updatePlayerVisual(songId) {
     MUSIC_PLAY_BUTTON.forEach((button) => {
         const isSelected = button.dataset.song === songId;
@@ -370,7 +435,7 @@ registerSong(
 
 registerSong(
     "gardens-of-babylon", 
-    "./assets/audio/gardens_of_babylon.wav"
+    "./assets/audio/gardens_of_babylon.ogg"
 );
 
 registerSong(
@@ -378,7 +443,29 @@ registerSong(
     "./assets/audio/jingle.ogg"
 );
 
-// Misc
+registerSong(
+    "the-web",
+    "./assets/audio/the_web.ogg"
+)
+
+registerSong(
+    "guessing-game",
+    "./assets/audio/guessing_game.mp3"
+)
+
+registerSong(
+    "persona",
+    "./assets/audio/persona.mp3"
+)
+
+registerSong(
+    "adofai",
+    "./assets/audio/adofai.mp3"
+)
+
+
+// -- MISC -- //
+// Controls the visual sprite of the loop button
 LOOP_BUTTON.src = isLoopEnabled
     ? "./assets/art/loop_on.png"
     : "./assets/art/loop_off.png";

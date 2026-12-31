@@ -1,19 +1,17 @@
 /* This stylesheet handles container layout logic */
 @import url(./css/globals/globals.css);
 
-
 body {
+    position: relative;
     z-index: 0;
     isolation: isolate;
     
     margin-top: var(--margin-vertical);
-    margin-bottom: var(--margin-vertical);
-    margin-left: var(--margin-horizontal);
-    margin-right: var(--margin-horizontal);
+    box-sizing: border-box;
     min-height: 100%;
     
     background-color: var(--col-pink);
-    
+
     image-rendering: pixelated;
 }
 
@@ -21,98 +19,136 @@ body {
 /* --------------- */
 /* MAIN CONTAINERS */
 /* --------------- */
-.wallpaper {
-    /* Acts as a virtual body class, used to keep body clean */
-    position: fixed;
-    inset: 0;
-    z-index: -1;
 
+/* Acts as a virtual body class, used to keep body clean (Mostly) */
+.wallpaper {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    
     background-image: url("../../assets/art/flower_wallpaper.jpg");
     background-repeat: repeat;
     background-position: top left;
     background-size: 20vh 20vh;
+    opacity: var(--background-opactity); 
 
     animation: scrollLeft 20s linear infinite;
-    opacity: 0.21;
 
     pointer-events: none;
 }
 
+/* IMPORTANT: GUIDE FOR CSS ORDERING */
+/* Handles the banner section */ 
 .page-header {
-    /* Handles the banner section */ 
+    /* Positioning */
     position: relative;
-    
+    z-index: auto;
+
+    /* Display and Layout */
     display: flex;
     flex-direction: column;
     
-    text-align: center;
+    /* Alignment */
     justify-content: center;
     align-items: center;
     
-    min-height: 17vh;
-    min-width: 0vh;
-  
+    /* Width and Height */
+    width: 150vh;
+    max-width: 1800px;
+    height: 10vh;
+    min-height: 12vh;
+
+    /* Spacing */
+    margin-inline: auto;
+
+    /* Typography */
+    text-align: center;
+
+    /* Background Appearance */
     background-color: var(--col-green);
+    
+    /* Borders and Shadows */
     border-radius: var(--border-radius); 
     box-shadow: 
         var(--box-shadow),
         var(--box-blur);
+
+    /* Animations */
+    /*  */
+
+    /* Generated Content (e.g. content) */
+    /*  */
+
+    /* Interaction (e.g. cursor) */
+    /*  */
 }
 
-/* NOTE: ICONS SHOULD BE HERE VISUALLY, THEY ARE HANDLED IN ICONS.CSS */
 
+/* NOTE: ICONS SHOULD BE LOCATeD HERE POSITIONALLY, THEY ARE HANDLED IN ICONS.CSS */
+
+
+/* Sits UNDER page-header, handles the 2 column content layout */
 .content-wrapper {
-    /* Sits UNDER page-header, handles the 2 column content layout */
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
-    gap: var(--content-margins);
     
-    margin-top: var(--content-margins);
+    align-items: flex-start;
+    
+    width: 150vh;
+    max-width: 1800px;
     min-height: 0;
-    height: 60vh;
+    height: 70vh;
+
+    gap: var(--content-margins);    
+    margin-top: var(--content-margins);
+    margin-left: auto;
+    margin-right: auto
+    
 }
 
+/* CHILD of content-wrapper, handles the left section, contains the bulk of the content */
 .content-left {
-    /* CHILD of content-wrapper, handles the left section, contains the bulk of the content */
+    display: flex;
+    flex-direction: row;
+    
+    justify-content: center;
+    align-items: center;
     flex: 7;
     
     min-height: 0;
-    height: 60vh;
+    height: 68.5vh;
 
     overflow-y: auto;
     overflow-x: hidden;
     
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.5%;
+
     background-color: var(--col-blue);
+    
     border-radius: var(--border-radius); 
     box-shadow: 
         var(--box-shadow),
         var(--box-blur);
-    
-    padding: 0.5%;
-    
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
 
-    /* Scrollbar */
     scrollbar-width: 2px; 
     scrollbar-color: var(--col-blue) var(--col-green);
 }
 
+/* CHILD of content-wrapper, handles the scrollable navigation panel */
 .content-right {
-    /* CHILD of content-wrapper, handles the scrollable navigation panel */
-    z-index: 2;
-    
     position: sticky;
+    z-index: 2;
     top: 20vh;
     
-    flex: 1.75;
     align-self: flex-start;
+    flex: 1.15;
     
-    height: 58vh;
+    height: 60vh;
     
+    margin-left: auto;
+    margin-right: auto;
     padding: 0.5%;
     
     background-color: var(--col-blue);
@@ -120,13 +156,15 @@ body {
     box-shadow: 
         var(--box-shadow),
         var(--box-blur);
+
+    user-select: none;
 }
 
+
+/* Handles the rectangle underneath content right */
 .overflown-rectangle {    
-    /* Handles the scrollbar rectangle design */
-    z-index: 1;
-    
     position: absolute;
+    z-index: 1;
     top: 0;
     left: 0;
     
@@ -141,21 +179,23 @@ body {
 
     .overflown-rectangle::before {
         position: absolute;
-        content: "";
         inset: 0;
-
+        
         background-color: antiquewhite;
         background-repeat: repeat;
         background-size: cover;
+        opacity: 0.6;
+        
         border-radius: inherit;
 
-        opacity: 0.6;
+        content: "";
     }
     
     
-/* ----------------*/
+/* ------------*/
 /* ANIMATIONS */
-/* -------------- */
+/* ---------- */
+
 @keyframes scrollLeft {
   from {
     background-position: 0 0;

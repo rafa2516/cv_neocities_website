@@ -3,24 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MUSIC</title>
+    <title>Mecil's Site</title>
+    <link rel="icon" type="image/x-icon" href="./assets/art/icons/favicon.png">
     
     <!-- CSS IMPORTS -->
+     
     <link rel="stylesheet" href="./css/globals/font.css">
     <link rel="stylesheet" href="./css/globals/layout.css">
     <link rel="stylesheet" href="./css/globals/helpers.css">
     <link rel="stylesheet" href="./css/components/banner.css">
     <link rel="stylesheet" href="./css/components/icons.css">
+    <link rel="stylesheet" href="./css/components/side-buttons.css">
     <link rel="stylesheet" href="./css/components/content.css">
     <link rel="stylesheet" href="./css/components/slider.css">
     
     <!-- JS SCRIPTS -->
     <script src="./js/globals.js" defer></script>
     <script src="./js/audio.js" defer></script>
-    <script src="./js/overflown-rectangle.js" defer></script>
     <script src="./js/content-right.js" defer></script>
     <script src="./js/content-left.js" defer></script>
     <script src="./js/icons.js" defer></script>
+    <script src="./js/settings.js" defer></script>
     <script src="./js/birds.js" defer></script>
     <script src="./js//pages.js" defer></script>
     <script src="./js/mixer.js" defer></script>
@@ -29,6 +32,12 @@
 </head>
 <body class="no-scroll">
     <div class="wallpaper"></div>
+        <!-- LEFT SIDE BUTTONS -->
+         <div class="side-left-buttons">
+            <div class="settings" id="light-mode">
+                <p>Theme: Light</p>
+            </div>
+        </div>
     
         <!-- ICONS -->
         <div class="page-header--icon-container">
@@ -37,12 +46,13 @@
             <img class="icon" src="./assets/art/icons/soundcloud_pixel.png" alt="A link to Rafa's Soundcloud account.">
             <img class="icon" src="./assets/art/icons/itch_pixel.png" alt="A link to Rafa's Itch.io account.">
             <img class="icon" src="./assets/art/icons/lastfm_pixel.png" alt="A link to Rafa's Lastfm account.">
+            <img class="icon" src="./assets/art/icons/discord_pixel.png" alt="A link to Rafa's discord account.">
         </div>
         
         <header class="page-header">
             
             <!-- The Text -->
-            <h1 class="banner-birds-text " draggable="false">Click To Enter</h1> 
+            <!-- <h1 class="banner-birds-text " draggable="false">Click To Enter</h1>  -->
             <!-- The birds image -->
             <img class="banner-birds" src="./assets/art/birds.png" alt="A cutout of 2 birds my brother drew." draggable="false">
             
@@ -82,6 +92,11 @@
                                 Games
                             </a>
                         </div>
+                        <div class="content-heading">
+                            <a id="flower-button">
+                                Flower
+                            </a>
+                        </div>
                         <div class="back-button">
                             <a>
                                 >
@@ -111,138 +126,309 @@
                     </div>
 
                     <!-- MUSIC SECTION -->
+                     <!-- HOLYYY INDENTATION -->
                     <div class="music">
-                        <div class="content-body">
-                            <h2 class="track-title">
-                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
-                                <a href="https://youtu.be/QuEJeABd4L4">Gardens of Babylon</a>
-                                <!-- <img class="youtube-icon-black" src="./assets/art/icons/youtube_pixel_black.png" alt=""> -->
-                            </h2>
-                            <p class="content-description">
-                                A Celeste inspired track made for the 4th Flowerjam. (My personal favourite!)
-                            </p>
-                            <div class="content-music-player-container">
-                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="gardens-of-babylon" draggable="false">
-                                <div class="progress-wrapper">
-                                    <canvas class="music-progress-canvas"></canvas>
-                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                        <div class="content-body-wrapper">
+                            <h1>Electronic Tracks</h1>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a data-youtube>Gardens of Babylon</a>
+                                    <!-- <img class="youtube-icon-black" src="./assets/art/icons/youtube_pixel_black.png" alt=""> -->
+                                </h2>
+                                <p class="content-description">
+                                    A Celeste inspired track made for the 4th Flowerjam. (My personal favourite!)
+                                </p>
+                                <div class="content-music-player-container">
+
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="gardens-of-babylon" draggable="false">
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="music-time-arrow">
-                                    <p>-</p>
-                                    <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
-                                    <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
-                                    <p>+</p>
+                            </div>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a>The Web</a>
+                                </h2>
+                                <p class="content-description">
+                                    The theme you're probably hearing right now :D. I made this specifically for this site, hopefully it fits the bill.
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="the-web" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a data-youtube>Sunset Valley</a>
+                                </h2>
+                                <p class="content-description">
+                                    A fast paced EDM track made for a racing game. 
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="sunset-valley" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a>A Dance of Flames and Snow</a>
+                                </h2>
+                                <p class="content-description">
+                                    A challenge submission for Tarro57's ADOFAI rythm challenge. Still waiting for the video T_T
+                                </p>
+                                <div class="content-music-player-container">
+
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="adofai" draggable="false">
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="content-body">
-                            <h2 class="track-title">
-                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
-                                <a href="https://youtu.be/aS2n0q43PwY">Speed Limit</a>
-                            </h2>
-                            <p class="content-description">
-                                A jazz fusion track about how it feels to break speed limits. Of course, I do not condone such activities!
-                            </p>
-                            <div class="content-music-player-container">
-                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="speed-limit" draggable="false">
-                                <div class="progress-wrapper">
-                                    <canvas class="music-progress-canvas"></canvas>
-                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+
+                        <div class="content-body-wrapper">
+                            <h1>Jazz Fusion (ish) Tracks</h1>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a data-youtube>Speed Limit </a>
+                                </h2>
+                                <p class="content-description">
+                                    A jazz fusion track about how it feels to break speed limits. Of course, I do not condone such activities!
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="speed-limit" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="music-time-arrow">
-                                    <p>-</p>
-                                    <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
-                                    <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
-                                    <p>+</p>
+                            </div>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a data-youtube>Guessing Game</a>
+                                </h2>
+                                <p class="content-description">
+                                    My first song I made using headphones! I was so proud of this all those 8 months ago.
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="guessing-game" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a data-youtube>Persona</a>
+                                </h2>
+                                <p class="content-description">
+                                    Inspired by the Persona 5 soundtrack, though I've been told it sounds more like Sonic.
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="persona" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="content-body">
-                            <h2 class="track-title">
-                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
-                                <a>Autumn Forest</a>
-                            </h2>
-                            <p class="content-description">
-                                A whimsical autumn forest track made for a game jam.
-                            </p>
-                            <div class="content-music-player-container">
-                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="autumn-forest" draggable="false">
-                                <div class="progress-wrapper">
-                                    <canvas class="music-progress-canvas"></canvas>
-                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+
+                        <div class="content-body-wrapper">
+                            <h1>VGM Tracks</h1>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a>Autumn Forest</a>
+                                </h2>
+                                <p class="content-description">
+                                    A whimsical autumn forest track made for a game jam.
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="autumn-forest" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="music-time-arrow">
-                                    <p>-</p>
-                                    <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
-                                    <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
-                                    <p>+</p>
+                            </div>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a>Battle Jingle!</a>
+                                </h2>
+                                <p class="content-description">
+                                    A little post battle jingle suitable for any whimsical RPG!
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="jingle" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="content-body">
-                            <h2 class="track-title">
-                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
-                                <a href="https://youtu.be/xeEXalSey7s">Sunset Valley</a>
-                            </h2>
-                            <p class="content-description">
-                                A fast paced EDM track made for a racing game. 
-                            </p>
-                            <div class="content-music-player-container">
-                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="sunset-valley" draggable="false">
-                                <div class="progress-wrapper">
-                                    <canvas class="music-progress-canvas"></canvas>
-                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
-                                </div>
-                                <div class="music-time-arrow">
-                                    <p>-</p>
-                                    <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
-                                    <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
-                                    <p>+</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="content-body">
-                            <h2 class="track-title">
-                                <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
-                                <a>Battle Jingle!</a>
-                            </h2>
-                            <p class="content-description">
-                                A little post battle jingle suitable for any whimsical RPG!
-                            </p>
-                            <div class="content-music-player-container">
-                                <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="jingle" draggable="false">
-                                <div class="progress-wrapper">
-                                    <canvas class="music-progress-canvas"></canvas>
-                                    <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
-                                </div>
-                                <div class="music-time-arrow">
-                                    <p>-</p>
-                                    <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
-                                    <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
-                                    <p>+</p>
-                                </div>
-                            </div>
-                        </div>
+
+
                     </div>
 
                     <!-- GAMES SECTION -->
-                     <div class="games">
+                    <div class="games">
                         <div class="content-body">
                             <p>Under Construction Lol</p>
                         </div>
-                     </div>
+                    </div>
+
+                    <!-- FLOWERJAM SECTION -->
+                    <div class="flower">
+                        <div class="content-body">
+                            <p>Under</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="content-right">
+            <div class="content-right" draggable="false">
                 <div class="mixer">
                     <div class="mixer-slider">
                         <h1 class="mixer-slider--text">Music</h1>
                         <div class="slider-container">
                             <div class="slider">
-                                <div class="slider-head--wrapper">
-                                    <img id="slider-head--music" src="./assets/art/slider_head.png" alt="" draggable="false">
-                                </div>
-                                <img src="./assets/art/slider_body.png" alt="" draggable="false">
+                                <img id="slider-head--music" src="./assets/art/slider_head.png" alt="" draggable="false">
+                                <img class="slider-meter" src="./assets/art/slider_body.png" alt="" draggable="false">
                             </div>
                             <img id="mixer-button--music" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
                             <img id="mixer-button--music-loop" src="./assets/art/loop_on.png" alt="Loop" draggable="false">
@@ -252,17 +438,14 @@
                         <h1 class="mixer-slider--text">Sfx</h1>
                         <div class="slider-container">
                             <div class="slider">
-                                <div class="slider-head--wrapper" id="slider-head--music-wrapper">
-                                    <img id="slider-head--sfx" src="./assets/art/slider_head.png" alt="" draggable="false">
-                                </div>
-                                <img src="./assets/art/slider_body.png" alt="" draggable="false">
+                                <img id="slider-head--sfx" src="./assets/art/slider_head.png" alt="" draggable="false">
+                                <img class="slider-meter" src="./assets/art/slider_body.png" alt="" draggable="false">
                             </div>
                             <img id="mixer-button--sfx" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="overflown-rectangle"></div>
         </section>
 </body>
 </html>

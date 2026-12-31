@@ -1,0 +1,36 @@
+/* Handles the buttons on the sides of the screen */
+.side-left-buttons {
+    position: absolute;
+
+  
+
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.settings {
+    width: 11vh;
+
+    background-color: var(--col-pink);
+    border-radius: 10px;
+    box-shadow: 
+        var(--box-shadow),
+        var(--box-blur);
+
+    cursor:pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+    .settings > p {
+        margin: 0.5vh;
+        
+        text-align: center;
+
+        color: var(--col-blue);
+        font-family: 'Inter';
+        font-weight: 900;
+        font-size: 0.9rem;
+    }
