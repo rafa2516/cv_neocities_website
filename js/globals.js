@@ -25,13 +25,16 @@ const LOOP_BUTTON = document.getElementById("mixer-button--music-loop")
 
 
 // Volume
-let musicVolume = 0.75;
+let musicVolume = 1;
 let sfxVolume = 1;
 let isMusicMuted = false;
 let isSfxMuted = false;
+let isDarkMode = false;
 
 const volumeListeners = new Set();
 
+
+// -- Helper Functions -- //
 function subscribeToVolume(callback) {
     volumeListeners.add(callback);
     return () => volumeListeners.delete(callback);
@@ -45,11 +48,24 @@ function notifyVolumeListeners() {
 }
 
 function setMusicVolume(value) {
+    if (value < 0.150) {    
+        value = 0.00001;
+    }
     musicVolume = value;
     notifyVolumeListeners();
 }
 
 function setSfxVolume(value) {
+    if (value < 0.150) {
+        value = 0.00001;
+    }
     sfxVolume = value;
     notifyVolumeListeners();
+}
+
+
+function getCSSVariable(variable) {
+    return getComputedStyle(document.documentElement)
+        .getPropertyValue(variable)
+        .trim();
 }

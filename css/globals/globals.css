@@ -8,6 +8,10 @@
     --col-dark-blue: #1d7b80;
     --col-header: #e1cece;
     --col-content-left: #1e999f;
+    --col-paragraph: #3c5f47;
+    --col-content-section: black;
+    --col-track-title: #43c6ca;
+    --col-progress: #1e999f;
 
     /* margin values */
     --margin-vertical: 1.5%;
@@ -28,13 +32,17 @@
 
 :root.dark-mode {
     /* colors */
-    --col-green: #1c201d;
+    --col-green: #232925;
     --col-blue: #1e767a;
-    --col-pink: #131111;
+    --col-pink: #252121;
     --col-darker-pink: #3c558b;
     --col-dark-blue: #1d7b80;
-    --col-header: #1e767a;
+    --col-header: #8ec6a0;
     --col-content-left: #3c3d3d;
+    --col-paragraph: #43c6ca;
+    --col-content-section: #8ec6a0;
+    --col-track-title: #8ec6a0;
+    --col-progress: #8ec6a0;
 
     /* margin values */
     --margin-vertical: 1.5%;

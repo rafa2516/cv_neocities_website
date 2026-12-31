@@ -22,6 +22,14 @@
 }
 
 @font-face {
+    font-family: 'Daydream';
+    src: url("../../assets/fonts/daydream_3/Daydream.otf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
     font-family: 'Showboat';
     src: url(../../assets/fonts/showboat/Showboat.ttf) format("truetype");
     font-weight: normal;
@@ -31,7 +39,7 @@
 
 @font-face {
     font-family: 'Vogue';
-    src: url(../../assets/fonts/vogue/Vogue-Regular.otf) format("opentype");
+    src: url(../../assets/fonts/pixelta/Pixelta.ttf) format("opentype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;

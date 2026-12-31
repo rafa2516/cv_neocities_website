@@ -68,7 +68,7 @@ Object.entries(PAGE_MAP).forEach(([path, { button }]) => {
 
 // Initial page load
 document.addEventListener("DOMContentLoaded", () => {
-    updatePage("#/bio", true);
+    updatePage("#/music", true);
     handleRoute();
 })
 

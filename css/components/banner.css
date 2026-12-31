@@ -6,11 +6,11 @@
 /* -- SPECIAL STYLES -- */
 /* -------------------- */
 .banner-heading {
-    font-family: 'Albert', sans-serif;
-    font-size: clamp(3.5rem, 4.2vw, 6rem);
-    font-weight: 600;
+    font-family: 'Daydream';
+    font-weight: 100;
+    letter-spacing: 1.5rem;
     color: var(--col-header);
-    
+    text-shadow: 4px 5px 13px rgba(0,0,0,0.6);
     -webkit-text-stroke: 5px black;
     paint-order: stroke fill; 
 }
@@ -18,7 +18,8 @@
 /* Selects the welcome text */
 .banner-heading span {
     display: inline-block;
-    font-size: clamp(3rem, 4vw, 5rem);
+    
+    font-size: 3rem;
     
     animation: wave 3.5s ease-in-out infinite;
 }

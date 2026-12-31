@@ -27,8 +27,9 @@ function handleMusicSliderMove(event) {
         : 0;
 
     SLIDER_HEAD_MUSIC.style.top = `${percentage}%`;
-    let volume = 0.75 - (percentage * 0.75)/100;
-    setMusicVolume(volume);
+    let volume = 1 - percentage / 100;
+    let roundedVolume = Math.round((volume + Number.EPSILON) * 100) / 100;
+    setMusicVolume(roundedVolume);
 }
 
 SLIDER_HEAD_MUSIC.addEventListener("pointerdown", (event) => {
@@ -65,7 +66,7 @@ function handleSfxSliderMove(event) {
         : 0;
 
     SLIDER_HEAD_SFX.style.top = `${percentage}%`;
-    let volume = 0.75 - (percentage * 0.75)/100;
+    let volume = 1 - (percentage * 1)/100;
     setSfxVolume(volume);
 }
 

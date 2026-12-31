@@ -37,7 +37,7 @@
         <!-- LEFT SIDE BUTTONS -->
          <div class="side-left-buttons">
             <div class="settings" id="light-mode">
-                <p>Theme: Light</p>
+                <p>Light Theme</p>
             </div>
         </div>
     
@@ -74,11 +74,6 @@
             <div class="content-left">
                 <div class="content-section">
                     <div class="heading-wrapper">   
-                        <div class="back-button">
-                            <a>
-                                <
-                            </a>
-                        </div>
                         <div class="content-heading">
                             <a id="bio-button">
                                 Bio
@@ -99,31 +94,38 @@
                                 Jam!
                             </a>
                         </div>
-                        <div class="back-button">
-                            <a>
-                                >
-                            </a>
-                        </div>
                     
                     </div>
                     <!-- BIO SECTION -->
                     <div class="bio">
-                        <div class="content-body">
-                            <h2 class="bio-title">Greetings!</h2>
-                            <div class="bio-text-wrap">
-                                <div class="pfp-wrapper">
-                                    <img class="pfp" src="./assets/art/pfp.png" alt="My profile picture">
-                                    <p>Usual pfp</p>
+                        <div class="content-body-wrapper">
+                            <h1>About Me</h1>
+                            <div class="content-body">
+                                <div class="content-body-banner">
+                                    <p>19 years old</p>
+                                    <p>He/Him</p>
+                                    <p>Keyboardist</p>
+                                    <p>Programmer</p>
+                                    <p><a href="https://www.youtube.com/shorts/1Az5elfDOho">GMT+7 / WIB</a></p>
                                 </div>
-                                <p>Hello! You can call me mecil or rafa. I'm a 19 year old university student from Indonesia who is looking to work in game development (I know, a daunting task).
-                                    But worry not, because I have the audacity of a honey badger fighting aganst a large black bear. Prod around the site to get to know more about me!
-                                </p>
+                                <div class="content-img-wrapper">
+                                    <img src="./assets/art/pfp.png" alt="A picture of me playing a BbM9 chord" class="content-img">
+                                    <div class="content-image-paragraph-wrapper">
+                                        <p>
+                                            Greetings! You can call me rafa or mecil. I am a hobbyist game composer, game developer and lifelong autism haver. I am currently studying computer science.
+                                        </p>
+                                        <p>
+                                            This site is where I showcase my work, notably my music and games! If you like what you see or hear, feel free to contact me. I would love to work on cool projects with you!
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="content-body">
-                            <h2 class="bio-title">Basic Info</h2>
-                            <p class="bio-description">07 baby, majors in computer science, timezone is UTC+7, he/him but someone called me a girl once and I did not feel weird about it, keyboardist, 
-                                favourite band is XTC.</p>
+                        <div class="content-body-wrapper">
+                            <h1>Commission Info</h1>
+                            <div class="content-body">
+                                
+                            </div>
                         </div>
                     </div>
 
@@ -253,7 +255,7 @@
                         </div>
 
                         <div class="content-body-wrapper">
-                            <h1>Jazz Fusion (ish) Tracks</h1>
+                            <h1>Jazz Fusion Tracks</h1>
                             <div class="content-body">
                                 <h2 class="track-title">
                                     <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
@@ -404,8 +406,67 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="content-body-wrapper">
+                            <h1>Orchestral Tracks</h1>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a>Anathema</a>
+                                </h2>
+                                <p class="content-description">
+                                    A deadly waltz, dance to this at your own caution!
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="anathema" draggable="false">
 
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
 
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content-body">
+                                <h2 class="track-title">
+                                    <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
+                                    <a>Shimmertown</a>
+                                </h2>
+                                <p class="content-description">
+                                    A town where all that glitters is gold (<i>and she's buying a-</i>)
+                                </p>
+                                <div class="content-music-player-container">
+                                    <img class="music-play-button" src="./assets/art/play.png" alt="Play" data-song="shimmertown" draggable="false">
+
+                                    <div class="progress-wrapper" draggable="false">
+                                        <!-- THESE ARE ROWS -->
+                                        <!-- ROW 1 -->
+                                        <div class="progress-display">
+                                            <canvas class="music-progress-canvas"></canvas>
+                                            <img class="music-progress-bar" src="./assets/art/progress_bar.png" alt="" draggable="false">
+                                        </div>
+
+                                        <!-- ROW 2 -->
+                                        <div class="music-time-arrow">
+                                            <p>-</p>
+                                            <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
+                                            <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
+                                            <p>+</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- GAMES SECTION -->

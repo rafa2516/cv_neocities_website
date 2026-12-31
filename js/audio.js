@@ -72,16 +72,16 @@ CONTENT_HEADING.forEach((heading) => {
 const MIXER_BUTTON_MUSIC = document.getElementById("mixer-button--music");
 const MIXER_BUTTON_SFX = document.getElementById("mixer-button--sfx");
 
-const mixerButtonOn = "../assets/art/mixer_button_on.png";
-const mixerButtonOff = "../assets/art/mixer_button_off.png";
+const mixerButtonOn = "../../assets/art/mixer_button_on.png";
+const mixerButtonOff = "../../assets/art/mixer_button_off.png";
 
 MIXER_BUTTON_SFX.addEventListener(("click"), () => {
     if (sfxBus.gain.value > 0.0) {
         muteSfx();
         MIXER_BUTTON_SFX.src = mixerButtonOff;
     } else {
-        unmuteSfx();
         MIXER_BUTTON_SFX.src = mixerButtonOn;
+        unmuteSfx();
     }
 })
 
@@ -166,7 +166,7 @@ ARROW_RIGHT.forEach((button) => {
 
         const audio = songs.get(currentSong);
         if (!audio) return;
-
+        
         audio.currentTime = Math.min(
             audio.duration,
             audio.currentTime + 5
@@ -177,12 +177,11 @@ ARROW_RIGHT.forEach((button) => {
 });
 
 
-
 // Dictate which song plays on start
 document.addEventListener("userInteractionComplete", async () => {
     await audioContext.resume();
 
-    const songId = "the-web";
+    const songId = "the-web"; // Change this
 
     const canvas = document.querySelector(
         `.music-play-button[data-song="${songId}"]`
@@ -199,18 +198,17 @@ document.addEventListener("userInteractionComplete", async () => {
 });
 
 
-// Callback for volume change
+// SFX and MUSIC
+// Callback for volume changes
 const unsubscribe = subscribeToVolume(({ musicVolume, sfxVolume }) => {
-    console.log("Music:", musicVolume);
-    console.log("SFX:", sfxVolume);
-
     musicBus.gain.value = isMusicMuted ? 0 : musicVolume;
     sfxBus.gain.value = isSfxMuted ? 0 : sfxVolume;
 });
 
 
-
 // -- HELPERS -- //
+
+// Muting functions
 function muteMusic() {
     isMusicMuted = true;
     musicBus.gain.value = 0;
@@ -231,6 +229,8 @@ function unmuteSfx() {
     sfxBus.gain.value = sfxVolume;
 }
 
+
+// Music functions
 function registerSong(id, path) {
     // Registers each song once to the music bus
     const audio = new Audio(path);
@@ -386,12 +386,22 @@ function drawProgress(canvas, progress) {
     const width = canvas.width;
     const height = canvas.height;
 
+    document.querySelectorAll(".music-progress-canvas").forEach((otherCanvas) => {
+        if (otherCanvas !== canvas) {
+            delete otherCanvas.dataset.progress;
+        }
+    });
+
+    // Store current progress
+    canvas.dataset.progress = progress;
+
     ctx.clearRect(0, 0, width, height);
 
     // Calculate filled width from percentage
     const filledWidth = width * progress;
 
-    ctx.fillStyle = "#e1cece";
+    // Style and color the progress bar
+    ctx.fillStyle = getCSSVariable("--col-progress");
     ctx.fillRect(0, 0, filledWidth, height);
 }
 
@@ -434,7 +444,10 @@ function updatePlayerVisual(songId) {
         const heading = button.parentElement.parentElement.querySelector("h2 a");
 
         if (heading) {
-            heading.style.color = isSelected ? "#e1cece" : "#8ec6a0";
+            const color = getCSSVariable("--col-track-title");
+            heading.style.color = isSelected ? "#e1cece" : color;    
+            heading.style.color = isSelected ? "#e1cece" : color;
+    
         }
     });
 }
@@ -493,6 +506,17 @@ registerSong(
     "./assets/audio/adofai.mp3"
 )
 
+registerSong(
+    "anathema",
+    "./assets/audio/anathema.mp3"
+)
+
+registerSong(
+    "shimmertown",
+    "./assets/audio/shimmertown.mp3"
+)
+
+
 // Jam Songs
 registerSong(
     "jam-1",
@@ -523,6 +547,8 @@ registerSong(
     "jam-6",
     "./assets/audio/jam/jam_6.mp3"
 )
+
+
 
 
 // -- MISC -- //

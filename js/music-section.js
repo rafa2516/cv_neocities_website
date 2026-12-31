@@ -50,7 +50,7 @@ MUSIC_PLAY_BUTTON.forEach((button) => {
             let bodyContainer = buttonContainer.parentElement;
             let heading = bodyContainer.querySelector("h2");
             let anchorText = heading.querySelector("a");
-            anchorText.style.color = "#8ec6a0";
+            anchorText.style.color = isDarkMode ? "#8ec6a0" : "#43c6ca"; 
         });
 
         if (shouldPlay) {
@@ -80,7 +80,7 @@ window.addEventListener("songEnded", (event) => {
         let heading = bodyContainer.querySelector("h2");
         let anchorText = heading.querySelector("a");
 
-        anchorText.style.color = "#8ec6a0";
+        anchorText.style.color = isDarkMode ? "#8ec6a0" : "#43c6ca"; 
     }
 });
 

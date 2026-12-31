@@ -19,11 +19,12 @@
 
     .mixer-slider--text {
         color: #e1cece;
-        font-size: 1.8rem;
+        font-family: 'Daydream';
+        font-size: 0.9rem;
         font-weight: 900;
-        letter-spacing: 0;
+        letter-spacing: 0.2rem;
         
-        margin-bottom: -1%;
+        margin-bottom: 1vh;
         
         -webkit-text-stroke: 2.4px black;
         paint-order: stroke fill; 

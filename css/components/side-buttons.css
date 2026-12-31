@@ -2,8 +2,7 @@
 .side-left-buttons {
     position: absolute;
 
-  
-
+    left: 1vh;
     display: flex;
     flex-direction: column;
     gap: 1vh;
@@ -30,7 +29,7 @@
         text-align: center;
 
         color: var(--col-blue);
-        font-family: 'Inter';
+        font-family: 'Daydream';
         font-weight: 900;
         font-size: 0.9rem;
     }
