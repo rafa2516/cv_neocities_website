@@ -146,6 +146,11 @@
     user-select: none;
 }
 
+    /* For selectable content areas */
+    .content-body-wrapper.selectable-content {
+        user-select: auto;
+    }
+
 .content-body-wrapper > h1 {
     font-family: 'Daydream';
     font-size: 1.5rem;
@@ -158,6 +163,7 @@
 }
 
 .content-body {
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     gap: 0.6vh;
@@ -165,7 +171,8 @@
     justify-content: flex-start;
     align-items: flex-start;
 
-    width: 107vh;
+    max-width: 107vh;
+    width: 100%;
     
     margin-bottom: 1.8vh;
     padding: 1.5%;
@@ -293,12 +300,12 @@
 
     justify-content: center;
 
-    gap: 2vh;
+    gap: 1vh;
 }
 
 .music-play-button {
-    width: 10vh;
-    height: 10vh;
+    width: 8vh;
+    height: 8vh;
     
     cursor: pointer;
     user-select: none;
@@ -425,9 +432,26 @@
         pointer-events: none;
         user-select: none;
     }
-    
 
-/* BIO */
+.music-time-left {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6vh;
+    
+    margin-left: 1.5vh;
+}
+
+    .music-time-left > p {
+        margin: 0;
+
+        color: var(--col-paragraph);
+        font-weight: 300;
+        font-size: 0.8rem;
+        font-family: 'Daydream';
+    }
+
+/* -- BIO SECTION -- */
+
 .content-body-banner {
     display: flex;
     flex-direction: row;
@@ -452,9 +476,10 @@
 
 }
 
+    /* The banner contents */
     .content-body-banner > p, .content-body-banner > p > a {
-        font-family: 'Daydream';
         color: var(--col-header);
+        font-family: 'Daydream';
         font-size: 0.8rem;
         letter-spacing: 0.3rem;
 
@@ -463,10 +488,24 @@
 
         transition: transform 0.2s ease-in-out;
     }
+        /* Banner's contents hover */
+        .content-body-banner > p:hover, .content-body-banner > p > a:hover {
+            transform: scale(1.08);
+        }
 
-    .content-body-banner > p:hover, .content-body-banner > p > a:hover {
-        transform: scale(1.08);
-    }
+        /* INDONESIA TANAH AIR BETAAA */
+        .content-body-banner > p > a#indonesia {
+            color: transparent;
+            
+            -webkit-text-stroke: 1.2px black;
+            paint-order: stroke fill; 
+
+            background-image: linear-gradient(to right, #ff0000 0%, #ffffff 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
 
 .content-img-wrapper {
     display: flex;
@@ -481,9 +520,11 @@
 }
 
     .content-image-paragraph-wrapper > p {
-        font-family: 'Inter';
         color: var(--col-paragraph);
-        font-size: 1.3rem;
+        font-family: 'Inter';
+        font-weight: 900;
+        font-size: 1.1rem;
+        letter-spacing: 0.24rem;
 
         margin: 0;
 
@@ -491,10 +532,33 @@
         paint-order: stroke fill;    
     }
 
-    .content-img-wrapper > img {
+    .content-img-wrapper > a > img {
         width: 10vh;
         height: 10vh;
 
         border-radius: 100px;
         box-shadow: 0 0 0 2px rgba(0, 0, 0, 1);
     }
+
+.content-body-heading {
+    box-sizing: border-box;
+
+    margin: 0;
+    margin-bottom: 1vh;
+
+    width: 100%;
+
+    /* Typography */
+    color: var(--col-header);
+    font-family: 'Vogue';
+    font-weight: 800;
+    letter-spacing: 0.9rem;
+    text-align: center;
+    /* Decoration */
+    text-decoration: underline var(--col-header);
+    text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+    text-underline-offset: 0.9vh; 
+
+    -webkit-text-stroke: 2.9px black;
+    paint-order: stroke fill; 
+}

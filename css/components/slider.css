@@ -91,8 +91,85 @@
         #mixer-button--music-loop {
             cursor: pointer;
             
-            margin-top: 0.8vh;
+            margin-top: 2.2vh;
             width: 5vh;
 
             filter: var(--image-shadow-thin);
         }        
+
+.content-right-below > h1 {
+    margin: 0;
+
+    color: #e1cece;
+    font-family: 'Daydream';
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.2rem;
+    
+    -webkit-text-stroke: 2.4px black;
+    paint-order: stroke fill; 
+
+    cursor: pointer;
+}
+
+    .content-right-below > h1:hover {
+        animation: wiggle 1s linear;
+    }
+
+.content-right-below > p.marquee {
+    box-sizing: border-box;
+    width: 100%;
+
+    margin: 0;
+
+    text-align: center;
+
+    color: var(--col-track-title);
+    font-family: 'Vogue';
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5rem;
+    
+    white-space: nowrap;
+    overflow: hidden;
+
+    -webkit-text-stroke: 2.1px black;
+    paint-order: stroke fill;
+
+    transition: color 0.16s ease-out;
+}
+
+.marquee-text {
+    display: inline-block;
+    will-change: transform;
+}
+
+.marquee.is-scrolling {
+    text-align: left;
+}
+
+.marquee.is-scrolling .marquee-text {
+    animation: scroll-title var(--scroll-duration, 8s) linear infinite alternate;
+}
+
+.marquee.is-scrolling:hover .marquee-text {
+    animation-play-state: paused;
+}
+
+
+@keyframes scroll-title {
+  0%, 15% {
+    transform: translateX(1vh);
+  }
+  85%, 100% {
+    transform: translateX(var(--scroll-distance, 0px));
+  }
+}
+
+@keyframes wiggle {
+    0% {transform: rotate(2deg);}
+    25% {transform: rotate(-3deg);}
+    50% {transform: rotate(2deg);}
+    75% {transform: rotate(-2deg);}
+    100% {transform: rotate(0deg);}
+}

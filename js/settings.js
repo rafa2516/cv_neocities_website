@@ -7,6 +7,12 @@ const LIGHT_MODE = document.getElementById("light-mode");
 
 
 // -- LISTENERS -- //
+document.addEventListener("DOMContentLoaded", () => {
+    if (isDarkMode) {
+        document.documentElement.classList.add("dark-mode"); 
+    } 
+});
+
 LIGHT_MODE.addEventListener(("click"), () => {
     let p = LIGHT_MODE.querySelector("p");
     if (!isDarkMode) {
@@ -33,4 +39,3 @@ LIGHT_MODE.addEventListener(("click"), () => {
         drawProgress(canvas, progress);
     });
 });
-

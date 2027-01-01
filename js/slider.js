@@ -84,3 +84,35 @@ SLIDER_HEAD_SFX.addEventListener("pointerup", () => {
 SLIDER_HEAD_SFX.addEventListener("pointercancel", () => {
     document.removeEventListener("pointermove", handleSfxSliderMove);
 });
+
+
+function updateMarquee(speedPxPerSec = 45) {
+    const container = document.querySelector('.content-right-below > p.marquee');
+    const text = container?.querySelector('.marquee-text');
+
+    if (!container || !text) return;
+
+    container.classList.remove('is-scrolling');
+
+    // Reset previous animation
+    text.style.animation = 'none';
+
+    const overflow = text.scrollWidth - container.clientWidth;
+
+    if (overflow > 0) {
+        const travelSeconds = overflow / speedPxPerSec;
+        const totalSeconds = Math.max(4, travelSeconds / 0.7);
+
+        container.style.setProperty('--scroll-distance', `-${overflow}px`);
+        container.style.setProperty('--scroll-duration', `${totalSeconds}s`);
+
+        // Restart animation
+        void text.offsetWidth;
+
+        text.style.animation = '';
+        container.classList.add('is-scrolling');
+    }
+}
+
+window.addEventListener('load', () => updateMarquee());
+window.addEventListener('resize', () => updateMarquee());

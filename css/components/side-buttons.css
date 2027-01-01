@@ -21,7 +21,13 @@
     user-select: none;
     -webkit-user-select: none;
     -webkit-user-drag: none;
+
+    transition: transform 0.1s ease-out;
 }
+
+    .settings:hover {
+        transform: scale(1.08);
+    }
 
     .settings > p {
         margin: 0.5vh;

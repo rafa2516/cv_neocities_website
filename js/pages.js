@@ -1,20 +1,23 @@
 // This script handles the page and url management of the site
 
 
+
+// ---------------- //
 // -- VARIABLES -- //
+// --------------- //
+
+// Getting the pages
 const BIO = document.querySelector(".bio");
 const MUSIC = document.querySelector(".music");
 const GAMES = document.querySelector(".games");
 const FLOWER = document.querySelector(".flower");
 const PAGES = [BIO, MUSIC, GAMES, FLOWER];
-let currentPage = BIO
 
+// Getting the page buttons
 const BIO_BUTTON = document.getElementById("bio-button")
 const MUSIC_BUTTON = document.getElementById("music-button")
 const GAMES_BUTTON = document.getElementById("games-button")
 const FLOWER_BUTTON = document.getElementById("flower-button")
-
-const LANDING_PAGE = BIO;
 
 const PAGE_MAP = {
     "#/bio": { page: BIO, button: BIO_BUTTON },
@@ -23,6 +26,14 @@ const PAGE_MAP = {
     "#/flower": { page: FLOWER, button: FLOWER_BUTTON }
 };
 
+// Landing page defaults to bio
+const LANDING_PAGE = '#/bio';
+let currentPage = LANDING_PAGE;
+
+
+// ---------------- //
+// -- FUNCTIONS -- //
+// --------------- //
 
 function updatePage(path, updateUrl = true) {
     const selected = PAGE_MAP[path];
@@ -59,7 +70,10 @@ function handleRoute() {
 }
 
 
-// -- Listeners -- //
+// --------------- //
+// -- LISTENERS -- //
+// -------------- //
+
 Object.entries(PAGE_MAP).forEach(([path, { button }]) => {
     button.addEventListener("click", () => {
         updatePage(path);
@@ -68,15 +82,13 @@ Object.entries(PAGE_MAP).forEach(([path, { button }]) => {
 
 // Initial page load
 document.addEventListener("DOMContentLoaded", () => {
-    updatePage("#/music", true);
+    if (isJamMode) {
+        updatePage("#/flower", true);
+    } else {
+        updatePage(LANDING_PAGE, true);
+    }
     handleRoute();
 })
 
 // User presses back/forward on broswer
 window.addEventListener("hashchange", handleRoute);
-
-
-
-
-
-

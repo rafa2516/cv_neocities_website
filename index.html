@@ -9,7 +9,6 @@
     <link rel="icon" type="image/x-icon" href="./assets/art/icons/favicon.png">
     
     <!-- CSS IMPORTS -->
-     
     <link rel="stylesheet" href="./css/globals/font.css">
     <link rel="stylesheet" href="./css/globals/layout.css">
     <link rel="stylesheet" href="./css/globals/helpers.css">
@@ -98,18 +97,23 @@
                     </div>
                     <!-- BIO SECTION -->
                     <div class="bio">
-                        <div class="content-body-wrapper">
+                        <div class="content-body-wrapper selectable-content">
                             <h1>About Me</h1>
                             <div class="content-body">
+                                <h1 class="content-body-heading">
+                                    General Information
+                                </h1>
                                 <div class="content-body-banner">
                                     <p>19 years old</p>
                                     <p>He/Him</p>
                                     <p>Keyboardist</p>
                                     <p>Programmer</p>
-                                    <p><a href="https://www.youtube.com/shorts/1Az5elfDOho">GMT+7 / WIB</a></p>
+                                    <p><a href="https://www.youtube.com/shorts/1Az5elfDOho" id="indonesia">GMT+7 / WIB</a></p>
                                 </div>
                                 <div class="content-img-wrapper">
-                                    <img src="./assets/art/pfp.png" alt="A picture of me playing a BbM9 chord" class="content-img">
+                                    <a href="https://www.dc.com/comics/absolute-flash-2025/absolute-flash-2025-1">
+                                        <img src="./assets/art/pfp.png" alt="A picture of me playing a BbM9 chord" class="content-img">
+                                    </a>
                                     <div class="content-image-paragraph-wrapper">
                                         <p>
                                             Greetings! You can call me rafa or mecil. I am a hobbyist game composer, game developer and lifelong autism haver. I am currently studying computer science.
@@ -119,6 +123,11 @@
                                         </p>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="content-body">
+                                <h1 class="content-body-heading">
+                                    My Hobbies
+                                </h1>
                             </div>
                         </div>
                         <div class="content-body-wrapper">
@@ -138,7 +147,6 @@
                                 <h2 class="track-title">
                                     <img class="arrow-down" src="./assets/art/arrow_down.png" alt="" draggable="false">
                                     <a data-youtube>Gardens of Babylon</a>
-                                    <!-- <img class="youtube-icon-black" src="./assets/art/icons/youtube_pixel_black.png" alt=""> -->
                                 </h2>
                                 <p class="content-description">
                                     A Celeste inspired track made for the 4th Flowerjam. (My personal favourite!)
@@ -160,6 +168,11 @@
                                             <img class="arrow-left" src="./assets/art/arrow_left.png" alt="Go back 5 seconds">
                                             <img class="arrow-right" src="./assets/art/arrow_right.png" alt="Go forward 5 seconds">
                                             <p>+</p>
+                                            <!-- <div class="music-time-left">
+                                                <p class="music-current-time">1:02</p>
+                                                <p>/</p>
+                                                <p class="music-total-time">3:56</p>
+                                            </div> -->
                                         </div>
                                     </div>
                                 </div>
@@ -640,29 +653,39 @@
                     </div>
                 </div>
             </div>
-            <div class="content-right" draggable="false">
-                <div class="mixer">
-                    <div class="mixer-slider">
-                        <h1 class="mixer-slider--text">Music</h1>
-                        <div class="slider-container">
-                            <div class="slider">
-                                <img id="slider-head--music" src="./assets/art/slider_head.png" alt="" draggable="false">
-                                <img class="slider-meter" src="./assets/art/slider_body.png" alt="" draggable="false">
+            <div class="content-right-wrapper">
+                <div class="content-right" draggable="false">
+                    <div class="mixer">
+                        <div class="mixer-slider">
+                            <h1 class="mixer-slider--text">Music</h1>
+                            <div class="slider-container">
+                                <div class="slider">
+                                    <img id="slider-head--music" src="./assets/art/slider_head.png" alt="" draggable="false">
+                                    <img class="slider-meter" src="./assets/art/slider_body.png" alt="" draggable="false">
+                                </div>
+                                <img id="mixer-button--music" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
+                                <img id="mixer-button--music-loop" src="./assets/art/loop_on.png" alt="Loop" draggable="false">
                             </div>
-                            <img id="mixer-button--music" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
-                            <img id="mixer-button--music-loop" src="./assets/art/loop_on.png" alt="Loop" draggable="false">
+                        </div>
+                        <div class="mixer-slider">
+                            <h1 class="mixer-slider--text">Sfx</h1>
+                            <div class="slider-container">
+                                <div class="slider">
+                                    <img id="slider-head--sfx" src="./assets/art/slider_head.png" alt="" draggable="false">
+                                    <img class="slider-meter" src="./assets/art/slider_body.png" alt="" draggable="false">
+                                </div>
+                                <img id="mixer-button--sfx" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
+                            </div>
                         </div>
                     </div>
-                    <div class="mixer-slider">
-                        <h1 class="mixer-slider--text">Sfx</h1>
-                        <div class="slider-container">
-                            <div class="slider">
-                                <img id="slider-head--sfx" src="./assets/art/slider_head.png" alt="" draggable="false">
-                                <img class="slider-meter" src="./assets/art/slider_body.png" alt="" draggable="false">
-                            </div>
-                            <img id="mixer-button--sfx" src="./assets/art/mixer_button_on.png" alt="A mixer button to pause or play music.">
-                        </div>
-                    </div>
+                </div>
+                <div class="content-right-below">
+                    <h1>Now Playing</h1>
+                    <p class="marquee">
+                        <span class="marquee-text" id="current-song-text">
+                            ...
+                        </span>
+                    </p>
                 </div>
             </div>
         </section>
