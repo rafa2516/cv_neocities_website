@@ -562,3 +562,27 @@
     -webkit-text-stroke: 2.9px black;
     paint-order: stroke fill; 
 }
+
+.content-body-text, .content-body-text > a {
+    margin: 0;
+    margin-bottom: 1.3vh;
+
+    color: var(--col-paragraph);
+    font-family: 'Inter';
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 0.24rem;
+    
+    -webkit-text-stroke: 0;
+    paint-order: stroke fill;
+}
+
+    .content-body-text > a {
+        display: inline-block;
+        font-family: 'Daydream';
+        transition: transform 0.15s ease-in-out;
+    }
+
+    .content-body-text > a:hover {
+        transform: scale(1.08);
+    }

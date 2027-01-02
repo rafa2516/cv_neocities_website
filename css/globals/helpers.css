@@ -16,6 +16,10 @@ a {
 
 
 /* -- Custom Classes -- */
+.center {
+    display: flex;
+    justify-content: center;
+}
 .interaction-blocker {
     /* Blocks all interaction under a z-index of 99 */
     position: fixed;

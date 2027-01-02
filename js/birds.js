@@ -69,5 +69,4 @@ BIRDS.addEventListener("click", () => {
 // Remove the interaction blocker once interaction is done
 document.addEventListener("userInteractionComplete", () => {
     BLOCKER.remove();
-    BIRDS_TEXT.remove();
 }, {once: true});

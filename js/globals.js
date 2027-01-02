@@ -43,6 +43,7 @@ let isMusicMuted = false;
 let isSfxMuted = false;
 
 // Settings
+let isLoopEnabled = true;
 let isMusicOnStart = true;
 let isDarkMode = true;
 let isStartingUrlContainsHash = false;
@@ -55,7 +56,9 @@ console.log("Dark Mode Enabled: ", isDarkMode)
 document.addEventListener("DOMContentLoaded", () => {
     if (isJamMode) {
         isMusicOnStart = false;
+        isLoopEnabled = false;
         console.log("Music On Start Enabled:", isMusicOnStart)
+        console.log("Loop Mode Enabled: ", isLoopEnabled)
     }
 })
 
@@ -94,4 +97,26 @@ function notifyVolumeListeners() {
         musicVolume,
         sfxVolume
     }));
+}
+
+function stepId(ids, currentId, delta, wrap = true) {
+    const index = ids.indexOf(currentId);
+    if (index === -1 || ids.length === 0) return null;
+
+    if (wrap) {
+        // Adding ids.length keeps negative results positive (e.g. moving back from index 0)
+        const nextIndex = (index + delta + ids.length) % ids.length;
+        return ids[nextIndex];
+    }
+
+    const clampedIndex = Math.min(Math.max(index + delta, 0), ids.length - 1);
+    return ids[clampedIndex];
+}
+
+function getNextByClass(currentElement, className) {
+    const elements = [...document.querySelectorAll(`.${className}`)];
+    const currentIndex = elements.indexOf(currentElement);
+
+    // Returns the next element, or null if it's the last one
+    return elements[currentIndex + 1] || null;
 }

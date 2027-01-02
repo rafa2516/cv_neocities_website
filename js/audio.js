@@ -7,8 +7,8 @@ const sfxPools = new Map();
 const songs = new Map();
 
 let currentSong = null;
+let nextSong = null;
 let progressAnimation = null;
-let isLoopEnabled = true;
 
 
 // -------------- //
@@ -24,7 +24,7 @@ masterBus.connect(audioContext.destination);
 const sfxBus = audioContext.createGain();
 sfxBus.connect(masterBus);
 
-// Musi
+// Music
 const musicBus = audioContext.createGain();
 musicBus.connect(masterBus); 
 musicBus.gain.value = musicVolume;
@@ -38,11 +38,10 @@ musicBus.gain.value = musicVolume;
 const MIXER_BUTTON_MUSIC = document.getElementById("mixer-button--music");
 const MIXER_BUTTON_SFX = document.getElementById("mixer-button--sfx");
 // Mixer button sprites
-const mixerButtonOn = "/assets/art/mixer_button_on.png";
-const mixerButtonOff = "/assets/art/mixer_button_off.png";
-// Current song 
+const mixerButtonOn = "./assets/art/mixer_button_on.png";
+const mixerButtonOff = "./assets/art/mixer_button_off.png";
+// Song data
 const CURRENT_SONG_TEXT = document.getElementById("current-song-text");
-
 
 // --------------- //
 // -- LISTENERS -- //
@@ -137,6 +136,16 @@ LOOP_BUTTON.addEventListener(("click"), () => {
 // -- MUSIC LISTENERS -- // 
 // #region
 // SECTION 1 - Global listeners (e.g. document, window)
+
+// Match the correct loop sprite on load
+document.addEventListener("DOMContentLoaded", () => {
+    songs.forEach((audio) => {
+        audio.loop = isLoopEnabled;
+    });
+    LOOP_BUTTON.src = isLoopEnabled
+        ? "./assets/art/loop_on.png"
+        : "./assets/art/loop_off.png";
+});
 
 // Create a timer counter for each song player
 document.querySelectorAll(".progress-wrapper").forEach(progressWrapper => {
@@ -349,7 +358,6 @@ async function toggleMusic(id, canvas) {
         if (!selectedSong.paused) {
             selectedSong.pause();
             refreshProgress(canvas);
-
             return;
          // Resuming
         } else {
@@ -387,6 +395,27 @@ async function toggleMusic(id, canvas) {
     });
 
     currentSong = id;
+
+    // Only ever change cached to current when we play a song
+    
+    // If page has song change cache
+    if (currentTracklist.includes(currentSong)) {
+        cachedTrackList = currentTracklist;
+    }
+
+    const index = cachedTrackList.indexOf(currentSong);
+    if (cachedTrackList[index + 1] !== undefined) {
+        nextSong = cachedTrackList[index + 1];
+    // WHEN YOU WANT TO IMPLEMENT TRACKLIST LOOPING CHANGE THIS LOGIC
+    } else {
+        nextSong = null;
+    }
+
+    // DEBUG: 
+    // console.log("Current Song: ", currentSong);
+    // console.log("Next Song: ", nextSong);
+    // console.log("Current Cached Tracklist", cachedTrackList);
+    
     updateMusicTitle(id);
     updateMarquee();
 
@@ -399,6 +428,8 @@ async function toggleMusic(id, canvas) {
         console.error("Music playback failed:", error);
     }
 }
+
+
 // #endregion
 
 // #region Sfx fnctions
@@ -645,4 +676,30 @@ registerSongWithDisplay("jam-3", "./assets/audio/jam/jam_3.mp3");
 registerSongWithDisplay("jam-4", "./assets/audio/jam/jam_4.mp3");
 registerSongWithDisplay("jam-5", "./assets/audio/jam/jam_5.mp3");
 registerSongWithDisplay("jam-6", "./assets/audio/jam/jam_6.mp3");
+
+// LISTENERS
+// Runs when a song has ended
+songs.forEach((song, id) => {
+    song.addEventListener("ended", () => {
+        let canvas = null;
+
+        if (nextSong === null) return;
+
+        if (!isLoopEnabled) {
+            // Find the next canvas object
+            const players = document.querySelectorAll("[data-song]");
+            players.forEach((player) => {
+                if (player.dataset.song !== nextSong) return;
+
+                canvas = player.parentElement;
+                canvas = canvas.querySelector(".progress-wrapper");
+                canvas = canvas.querySelector(".progress-display");
+                canvas = canvas.querySelector("canvas");
+            })
+
+            console.log(canvas);
+            toggleMusic(nextSong, canvas);
+        }
+    });
+});
 // #endregion
